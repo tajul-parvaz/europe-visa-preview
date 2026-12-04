@@ -92,12 +92,24 @@
         const contactBar = enhanceContactBar();
         const pageTop = document.querySelector('.evl-page-top');
         const percentage = pageTop?.querySelector('[data-evl-percentage]');
+        const visaPhotos = document.querySelectorAll('.home .evl-visa-media');
         const root = document.documentElement;
         let frame = 0;
         let lastProgress = -1;
 
         function updatePageTools() {
             frame = 0;
+            if (motionPreference.matches && visaPhotos.length) {
+                const viewport = root.clientHeight;
+                const positions = Array.from(visaPhotos, (photo) => photo.getBoundingClientRect());
+                visaPhotos.forEach((photo, index) => {
+                    const { top, bottom, height } = positions[index];
+                    if (bottom < 0 || top > viewport) return;
+
+                    const progress = (viewport - top) / (viewport + height);
+                    photo.style.setProperty('--evl-visa-scroll', (progress * 2 - 1).toFixed(3));
+                });
+            }
             contactBar?.classList.toggle('evl-contact-scrolled', window.scrollY > 2);
             if (!percentage) return;
 
@@ -145,25 +157,43 @@
         updatePageSize();
     }
 
-    const hoverPointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const hoverPointer = window.matchMedia('(any-hover: hover)');
     function addArtworkPreview(media, activeClass, label) {
         const preview = document.createElement('button');
         preview.className = 'evl-artwork-preview';
         preview.type = 'button';
         preview.setAttribute('aria-label', label);
+        const hint = artworkIcon('hand-pointer');
+        hint.classList.add('evl-artwork-tap-hint');
+        preview.append(hint);
+        let selected = false;
+        let hovered = false;
 
-        function showPreview(shown) {
-            media.classList.toggle(activeClass, shown);
-            preview.setAttribute('aria-pressed', String(shown));
+        function updatePreview() {
+            media.classList.toggle(activeClass, selected || hovered);
+            preview.setAttribute('aria-pressed', String(selected));
         }
 
-        showPreview(false);
-        preview.addEventListener('click', () => showPreview(!media.classList.contains(activeClass)));
+        updatePreview();
+        preview.addEventListener('click', () => {
+            selected = !selected;
+            updatePreview();
+        });
+        preview.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape') return;
+            selected = false;
+            hovered = false;
+            updatePreview();
+        });
         media.addEventListener('pointerenter', (event) => {
-            if (hoverPointer.matches && event.pointerType === 'mouse') showPreview(true);
+            if (!hoverPointer.matches || event.pointerType !== 'mouse') return;
+            hovered = true;
+            updatePreview();
         });
         media.addEventListener('pointerleave', (event) => {
-            if (hoverPointer.matches && event.pointerType === 'mouse') showPreview(false);
+            if (event.pointerType !== 'mouse') return;
+            hovered = false;
+            updatePreview();
         });
         media.append(preview);
     }

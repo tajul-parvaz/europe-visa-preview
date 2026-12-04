@@ -254,12 +254,39 @@
     position: absolute;
     z-index: 2;
     inset: 0;
+    display: block;
     width: 100%;
+    height: 100%;
     padding: 0;
     border: 0;
     border-radius: inherit;
     background: transparent;
     cursor: pointer;
+    touch-action: pan-y pinch-zoom;
+}
+
+.evl-artwork-preview .evl-artwork-tap-hint { display: none; }
+
+@media (any-pointer: coarse) {
+    .evl-artwork-preview .evl-artwork-tap-hint {
+        position: absolute;
+        inset: auto .75rem .75rem auto;
+        display: grid;
+        width: 2rem;
+        height: 2rem;
+        place-items: center;
+        border: 1px solid #b1dbeb;
+        border-radius: 50%;
+        background: #102b44;
+        color: #eafbff;
+        font-size: .82rem;
+        pointer-events: none;
+    }
+
+    .evl-artwork-preview[aria-pressed="true"] .evl-artwork-tap-hint {
+        background: #d3f5fd;
+        color: #113b56;
+    }
 }
 
 .evl-design .evl-artwork-preview:focus-visible {
