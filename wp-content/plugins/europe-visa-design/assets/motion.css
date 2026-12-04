@@ -108,6 +108,91 @@
 @media (prefers-reduced-motion: no-preference) {
     .evl-design {
         --evl-motion-ease: cubic-bezier(.22, 1, .36, 1);
+        --evl-scroll-drift: clamp(.3rem, .85vw, .7rem);
+    }
+
+    /* Keep the scroll motion on images, routes and trim. Copy and tap targets stay in place. */
+    @supports (translate: 0 1px) {
+        .evl-design [data-evl-scene="photo"] :is(.evl-destination-photo, .evl-destination-mirrors, .evl-sector-photo) {
+            inset-block: calc(-1 * var(--evl-scroll-drift));
+            translate: 0 calc((2 * var(--evl-scene-progress, .5) - 1) * var(--evl-scroll-drift));
+        }
+
+        .evl-design [data-evl-scene="map"] .evl-visit-preview-marker {
+            translate: 0 calc((.5 - var(--evl-scene-progress, .5)) * 1.15rem);
+        }
+
+        .evl-design [data-evl-scene="route"] .evl-sector-work {
+            translate: 0 calc((.5 - var(--evl-scene-progress, .5)) * .45rem);
+        }
+    }
+
+    .evl-design [data-evl-scene="accent"]::after,
+    .evl-design [data-evl-scene="proof"] .evl-proof-card::after {
+        scale: calc(.42 + .58 * var(--evl-scene-progress, 1)) 1;
+    }
+
+    .evl-design .evl-destination-route[data-evl-scene="route"]::before,
+    .evl-design .evl-destination-route[data-evl-scene="route"]::after {
+        scale: calc(.3 + .7 * var(--evl-scene-progress, 1)) 1;
+    }
+
+    .evl-design .evl-destination-route[data-evl-scene="route"]::before { transform-origin: right; }
+    .evl-design .evl-destination-route[data-evl-scene="route"]::after { transform-origin: left; }
+
+    .evl-design [data-evl-scene="enquiry"] .evl-enquiry-heading::after {
+        display: block;
+        width: 3.25rem;
+        height: 2px;
+        margin-block-start: .72rem;
+        background: repeating-linear-gradient(to right, #a4eafb 0 .45rem, transparent .45rem .63rem);
+        scale: calc(.25 + .75 * var(--evl-scene-progress, 1)) 1;
+        transform-origin: left;
+        content: "";
+    }
+
+    .evl-design [data-evl-scene="map"] .evl-visit-map-preview {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+    }
+
+    .evl-design [data-evl-scene="map"] .evl-visit-map-preview::before {
+        position: absolute;
+        z-index: -1;
+        inset: 43% auto auto 50%;
+        width: clamp(7rem, 17vw, 12rem);
+        aspect-ratio: 1;
+        border: 1px solid rgb(156 232 250 / 42%);
+        border-radius: 50%;
+        box-shadow: 0 0 0 1.1rem rgb(156 232 250 / 7%);
+        transform: translate(-50%, -50%) scale(calc(.72 + .65 * var(--evl-scene-progress, .5)));
+        pointer-events: none;
+        content: "";
+    }
+
+    .evl-design [data-evl-scene="map"].elementor-widget-google_maps::after {
+        position: absolute;
+        inset: auto 0 0;
+        height: 2px;
+        background: linear-gradient(90deg, #1a7496, #a6eafa 72%, transparent);
+        scale: calc(.22 + .78 * var(--evl-scene-progress, 1)) 1;
+        transform-origin: left;
+        pointer-events: none;
+        content: "";
+    }
+
+    .evl-design [data-evl-scene="footer"] > .e-con-inner { position: relative; }
+
+    .evl-design [data-evl-scene="footer"] > .e-con-inner::before {
+        position: absolute;
+        inset: -.84rem 0 auto;
+        height: 1px;
+        background: linear-gradient(90deg, #a4eafb, #75a8be 65%, transparent);
+        scale: calc(.15 + .85 * var(--evl-scene-progress, 1)) 1;
+        transform-origin: left;
+        pointer-events: none;
+        content: "";
     }
 
     /* The hero's photo makes the entrance. The heading and message stay still. */

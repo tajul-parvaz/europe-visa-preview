@@ -228,14 +228,14 @@
 
 @media (prefers-reduced-motion: no-preference) {
     @supports (translate: 0 1px) {
-        .evl-visa-media {
+        .evl-visa-media[data-evl-scene="photo"] {
             --evl-visa-travel: clamp(.4rem, 1vw, .85rem);
         }
 
-        .evl-visa-media img {
+        .evl-visa-media[data-evl-scene="photo"] img {
             height: calc(100% + 2 * var(--evl-visa-travel));
             margin-block-start: calc(-1 * var(--evl-visa-travel));
-            translate: 0 calc(var(--evl-visa-scroll, 0) * var(--evl-visa-travel));
+            translate: 0 calc((2 * var(--evl-scene-progress, .5) - 1) * var(--evl-visa-travel));
         }
     }
 

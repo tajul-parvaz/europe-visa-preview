@@ -88,34 +88,35 @@
         return contact;
     }
 
-    if (!document.body.classList.contains('elementor-editor-active')) {
+    function initializePageTools() {
         const contactBar = enhanceContactBar();
         const pageTop = document.querySelector('.evl-page-top');
         const percentage = pageTop?.querySelector('[data-evl-percentage]');
-        const visaPhotos = document.querySelectorAll('.home .evl-visa-media');
         const root = document.documentElement;
+        const visibleScenes = new Set();
         let frame = 0;
         let lastProgress = -1;
 
         function updatePageTools() {
             frame = 0;
-            if (motionPreference.matches && visaPhotos.length) {
-                const viewport = root.clientHeight;
-                const positions = Array.from(visaPhotos, (photo) => photo.getBoundingClientRect());
-                visaPhotos.forEach((photo, index) => {
-                    const { top, bottom, height } = positions[index];
-                    if (bottom < 0 || top > viewport) return;
+            const viewport = root.clientHeight;
+            const scrollY = window.scrollY;
+            const scrollable = document.scrollingElement.scrollHeight - viewport;
+            const scenes = motionPreference.matches
+                ? Array.from(visibleScenes, (element) => [element, element.getBoundingClientRect()])
+                : [];
 
-                    const progress = (viewport - top) / (viewport + height);
-                    photo.style.setProperty('--evl-visa-scroll', (progress * 2 - 1).toFixed(3));
-                });
-            }
-            contactBar?.classList.toggle('evl-contact-scrolled', window.scrollY > 2);
+            scenes.forEach(([element, { top, height }]) => {
+                const progress = Math.max(0, Math.min(1, (viewport - top) / (viewport + height))).toFixed(3);
+                if (element.style.getPropertyValue('--evl-scene-progress') !== progress) {
+                    element.style.setProperty('--evl-scene-progress', progress);
+                }
+            });
+            contactBar?.classList.toggle('evl-contact-scrolled', scrollY > 2);
             if (!percentage) return;
 
-            const scrollable = document.scrollingElement.scrollHeight - root.clientHeight;
             const progress = scrollable > 0
-                ? Math.max(0, Math.min(100, Math.round(100 * window.scrollY / scrollable)))
+                ? Math.max(0, Math.min(100, Math.round(100 * scrollY / scrollable)))
                 : 0;
             if (progress === lastProgress) return;
 
@@ -136,6 +137,33 @@
             scheduleUpdate();
         }
 
+        const scrollScenes = {
+            'hero-flight': '.home [data-id="5035c39"]',
+            photo: '.evl-destination-media, .evl-sector-media, .evl-visa-media',
+            accent: '[data-evl-motion="heading"], [data-evl-motion="step"]',
+            route: '.evl-destination-route, .evl-sector-route',
+            proof: '.evl-why-choose',
+            enquiry: '.evl-enquiry-area',
+            map: '.home [data-id="a7794e5"], .elementor-3311 .elementor-widget-google_maps',
+            footer: '.elementor-location-footer [data-id="f2cc513"]',
+        };
+        if ('IntersectionObserver' in window) {
+            const sceneObserver = new IntersectionObserver((entries) => {
+                entries.forEach(({ target, isIntersecting }) => {
+                    if (isIntersecting) visibleScenes.add(target);
+                    else visibleScenes.delete(target);
+                });
+                scheduleUpdate();
+            }, { rootMargin: '64px 0px' });
+
+            Object.entries(scrollScenes).forEach(([effect, selector]) => {
+                document.querySelectorAll(selector).forEach((element) => {
+                    element.dataset.evlScene = effect;
+                    sceneObserver.observe(element);
+                });
+            });
+        }
+
         if (pageTop) {
             pageTop.hidden = false;
             pageTop.addEventListener('click', (event) => {
@@ -149,6 +177,7 @@
         window.addEventListener('scroll', scheduleUpdate, { passive: true });
         window.addEventListener('load', updatePageSize);
         window.addEventListener('resize', updatePageSize);
+        motionPreference.addEventListener?.('change', scheduleUpdate);
         if ('ResizeObserver' in window) {
             const pageSize = new ResizeObserver(updatePageSize);
             pageSize.observe(document.body);
@@ -524,6 +553,10 @@
             observer?.observe(target);
         });
     });
+
+    if (!document.body.classList.contains('elementor-editor-active')) {
+        initializePageTools();
+    }
 
     const visit = document.querySelector('.home [data-id="7d7d0d5"]');
     const contact = visit?.querySelector('[data-id="3a829b3"]');
