@@ -1,0 +1,595 @@
+(() => {
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    const header = document.querySelector('.elementor-location-header .elementor-element-538c5d3 > .e-con-inner');
+    const languageSwitcher = document.querySelector('body > .gtranslate_wrapper');
+    if (header && languageSwitcher) {
+        header.append(languageSwitcher);
+    }
+
+    const navigation = header?.querySelector('.elementor-widget-nav-menu');
+    navigation?.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+
+        const toggle = navigation.querySelector('.elementor-menu-toggle[aria-expanded="true"]');
+        if (toggle) {
+            event.preventDefault();
+            event.stopPropagation();
+            toggle.click();
+            toggle.focus();
+        }
+    }, true);
+
+    // Keep focus on the controls rather than the Elementor card wrapper.
+    document.querySelectorAll('.home .elementor-flip-box').forEach((card) => {
+        const link = card.querySelector('.elementor-flip-box__button[href]');
+        const title = card.querySelector('.elementor-flip-box__back .elementor-flip-box__layer__title');
+        if (link && title) {
+            card.removeAttribute('tabindex');
+            link.setAttribute('aria-label', `${link.textContent.trim()} — ${title.textContent.trim()}`);
+        }
+    });
+
+    function artworkIcon(name) {
+        const icon = document.createElement('i');
+        icon.className = `fas fa-${name}`;
+        icon.setAttribute('aria-hidden', 'true');
+        return icon;
+    }
+
+    function enhanceContactBar() {
+        const oldBar = document.querySelector('.elementor-location-header > .elementor-element-8e0eacf');
+        const officeRow = oldBar?.querySelector('[data-id="603f261"] .elementor-icon-box-title');
+        const email = oldBar?.querySelector('[data-id="d2ef13c"] .elementor-icon-box-title')?.textContent.trim();
+        const phone = oldBar?.querySelector('[data-id="93b3cbc"] .elementor-icon-box-title')?.textContent.trim();
+        const office = officeRow?.textContent.trim();
+        if (!office || !email || !phone) return null;
+
+        const contact = document.createElement('nav');
+        contact.className = 'evl-contact-bar';
+        contact.setAttribute('aria-label', 'Office contact');
+        const row = document.createElement('div');
+        row.className = 'evl-contact-row';
+
+        function contactLink(type, icon, value, href) {
+            const link = document.createElement('a');
+            link.className = `evl-contact-link evl-contact-${type}`;
+            link.href = href;
+            link.append(artworkIcon(icon), document.createTextNode(value));
+            return link;
+        }
+
+        const [officeName, ...streetParts] = office.split(',');
+        const officeLabel = /^HQ\s*-\s*BONN$/i.test(officeName) ? 'Bonn HQ' : officeName;
+        const street = streetParts.join(',').trim();
+        const maps = new URL('https://maps.google.com/maps');
+        maps.searchParams.set('q', street || office);
+        const location = contactLink('location', 'map-marker-alt', officeLabel, officeRow.querySelector('a[href]')?.href ?? maps.href);
+        location.target = '_blank';
+        location.rel = 'noopener noreferrer';
+        location.setAttribute('aria-label', `${officeLabel}${street ? `, ${street}` : ''} on Google Maps (opens in a new tab)`);
+        const address = document.createElement('span');
+        address.className = 'evl-contact-address';
+        address.textContent = street;
+        location.append(address);
+
+        const route = document.createElement('span');
+        route.className = 'evl-contact-route';
+        route.setAttribute('aria-hidden', 'true');
+        const number = phone.replace(/\s*\(WhatsApp\)\s*$/i, '');
+        row.append(
+            location,
+            route,
+            contactLink('email', 'envelope', email, `mailto:${email}`),
+            contactLink('phone', 'phone-alt', number, `tel:${number.replace(/[^\d+]/g, '')}`)
+        );
+        contact.append(row);
+        oldBar.parentElement.before(contact);
+        oldBar.remove();
+        return contact;
+    }
+
+    if (!document.body.classList.contains('elementor-editor-active')) {
+        const contactBar = enhanceContactBar();
+        const pageTop = document.querySelector('.evl-page-top');
+        const percentage = pageTop?.querySelector('[data-evl-percentage]');
+        const root = document.documentElement;
+        let frame = 0;
+        let lastProgress = -1;
+
+        function updatePageTools() {
+            frame = 0;
+            contactBar?.classList.toggle('evl-contact-scrolled', window.scrollY > 2);
+            if (!percentage) return;
+
+            const scrollable = document.scrollingElement.scrollHeight - root.clientHeight;
+            const progress = scrollable > 0
+                ? Math.max(0, Math.min(100, Math.round(100 * window.scrollY / scrollable)))
+                : 0;
+            if (progress === lastProgress) return;
+
+            lastProgress = progress;
+            percentage.textContent = `${progress}%`;
+            pageTop.style.setProperty('--evl-scroll-progress', `${progress}%`);
+        }
+
+        function scheduleUpdate() {
+            if (!frame) frame = requestAnimationFrame(updatePageTools);
+        }
+
+        function updatePageSize() {
+            if (contactBar) {
+                const stickyTop = parseFloat(getComputedStyle(contactBar).top) || 0;
+                root.style.setProperty('--evl-contact-offset', `${contactBar.offsetHeight + stickyTop}px`);
+            }
+            scheduleUpdate();
+        }
+
+        if (pageTop) {
+            pageTop.hidden = false;
+            pageTop.addEventListener('click', (event) => {
+                event.preventDefault();
+                const contactLinks = Array.from(contactBar?.querySelectorAll('a') ?? []);
+                const topLink = contactLinks.find((link) => link.getClientRects().length > 0) ?? header?.querySelector('a[href]');
+                topLink?.focus({ preventScroll: true });
+                window.scrollTo({ top: 0, behavior: motionPreference.matches ? 'smooth' : 'instant' });
+            });
+        }
+        window.addEventListener('scroll', scheduleUpdate, { passive: true });
+        window.addEventListener('load', updatePageSize);
+        window.addEventListener('resize', updatePageSize);
+        if ('ResizeObserver' in window) {
+            const pageSize = new ResizeObserver(updatePageSize);
+            pageSize.observe(document.body);
+            if (contactBar) pageSize.observe(contactBar);
+        }
+        updatePageSize();
+    }
+
+    const hoverPointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    function addArtworkPreview(media, activeClass, label) {
+        const preview = document.createElement('button');
+        preview.className = 'evl-artwork-preview';
+        preview.type = 'button';
+        preview.setAttribute('aria-label', label);
+
+        function showPreview(shown) {
+            media.classList.toggle(activeClass, shown);
+            preview.setAttribute('aria-pressed', String(shown));
+        }
+
+        showPreview(false);
+        preview.addEventListener('click', () => showPreview(!media.classList.contains(activeClass)));
+        media.addEventListener('pointerenter', (event) => {
+            if (hoverPointer.matches && event.pointerType === 'mouse') showPreview(true);
+        });
+        media.addEventListener('pointerleave', (event) => {
+            if (hoverPointer.matches && event.pointerType === 'mouse') showPreview(false);
+        });
+        media.append(preview);
+    }
+
+    const destinations = document.querySelector('.home [data-id="cc1b98e"]');
+    const destinationHeading = document.querySelector('.home [data-id="35d1866"] h2');
+    if (destinations && destinationHeading) {
+        const divider = document.createElement('span');
+        divider.className = 'evl-destination-route';
+        divider.setAttribute('aria-hidden', 'true');
+        divider.append(artworkIcon('plane'));
+        destinationHeading.after(divider);
+
+        const heroPhoto = document.querySelector('.home [data-id="5035c39"]');
+        if (heroPhoto) {
+            const flight = document.createElement('span');
+            flight.className = 'evl-hero-flight';
+            flight.setAttribute('aria-hidden', 'true');
+            const planeBadge = document.createElement('span');
+            planeBadge.className = 'evl-flight-plane';
+            planeBadge.append(artworkIcon('plane'));
+            flight.append(planeBadge);
+            heroPhoto.append(flight);
+        }
+
+        const actions = document.querySelector('.home [data-id="8d76687"] .elementor-button-wrapper');
+        if (actions) {
+            const explore = document.createElement('a');
+            explore.className = 'evl-explore-destinations';
+            explore.href = '#europe-destinations';
+            explore.textContent = 'Explore destinations';
+            explore.append(artworkIcon('plane'));
+            actions.classList.add('evl-hero-actions');
+            actions.append(explore);
+        }
+
+        const arrivalEffects = {
+            germany: 'gate',
+            'italy-2': 'gate-reverse',
+            romania: 'shutter',
+            poland: 'shutter-reverse',
+            hungary: 'diagonal',
+            czech: 'diagonal-reverse',
+        };
+        destinations.querySelectorAll('.elementor-flip-box').forEach((card) => {
+            const front = card.querySelector('.elementor-flip-box__front');
+            const country = front?.querySelector('.elementor-flip-box__layer__title')?.textContent.trim();
+            const details = card.querySelector('.elementor-flip-box__button[href]');
+            if (!front || !country || !details) return;
+
+            const media = document.createElement('div');
+            media.className = 'evl-destination-media';
+            const destination = new URL(details.href).pathname.split('/').filter(Boolean).pop();
+            media.dataset.arrival = arrivalEffects[destination] ?? 'gate';
+            const artwork = getComputedStyle(front);
+            media.style.setProperty('--evl-destination-image', artwork.backgroundImage);
+            media.style.setProperty('--evl-destination-image-position', artwork.backgroundPosition);
+
+            const photo = document.createElement('div');
+            photo.className = 'evl-destination-photo';
+            photo.setAttribute('aria-hidden', 'true');
+            const mirrors = document.createElement('div');
+            mirrors.className = 'evl-destination-mirrors';
+            mirrors.setAttribute('aria-hidden', 'true');
+            for (let i = 0; i < 2; i++) {
+                const pane = document.createElement('span');
+                pane.className = 'evl-destination-mirror';
+                mirrors.append(pane);
+            }
+
+            const arrival = document.createElement('div');
+            arrival.className = 'evl-destination-arrival';
+            arrival.setAttribute('aria-hidden', 'true');
+            const label = document.createElement('span');
+            label.className = 'evl-destination-name';
+            label.textContent = country;
+            arrival.append(artworkIcon('plane'), label);
+
+            front.before(media);
+            photo.append(front);
+            media.append(photo, mirrors, arrival);
+            addArtworkPreview(media, 'evl-destination-arrived', `Preview arrival in ${country}`);
+        });
+    }
+
+    const sectorIcons = {
+        '7fd53a0': 'building',
+        '8431933': 'truck-loading',
+        cc9fee3: 'industry',
+        dc3abed: 'wrench',
+        '0024ea7': 'laptop-code',
+        '9439879': 'broom',
+        bd47633: 'hand-holding-heart',
+        ae4a290: 'utensils',
+        '0a3fbb3': 'seedling',
+    };
+    const sectorHeading = document.querySelector('.home [data-id="ec19c52"] h2');
+    if (sectorHeading) {
+        const route = document.createElement('div');
+        route.className = 'evl-sector-route';
+        route.setAttribute('aria-hidden', 'true');
+        const track = document.createElement('span');
+        track.className = 'evl-sector-track';
+        track.append(artworkIcon('plane'));
+        const work = document.createElement('span');
+        work.className = 'evl-sector-work';
+        work.append(artworkIcon('briefcase'));
+        route.append(track, work);
+        sectorHeading.classList.add('evl-sector-heading');
+        sectorHeading.after(route);
+    }
+
+    document.querySelectorAll('.home [data-id="99782dd"] .elementor-widget-flip-box').forEach((widget) => {
+        const front = widget.querySelector('.elementor-flip-box__front');
+        const sector = front?.querySelector('.elementor-flip-box__layer__title')?.textContent.trim();
+        if (!front || !sector) return;
+
+        const media = document.createElement('div');
+        media.className = 'evl-sector-media';
+        const photo = document.createElement('div');
+        photo.className = 'evl-sector-photo';
+        photo.setAttribute('aria-hidden', 'true');
+        const marker = document.createElement('span');
+        marker.className = 'evl-sector-marker';
+        marker.setAttribute('aria-hidden', 'true');
+        marker.append(artworkIcon(sectorIcons[widget.dataset.id] ?? 'briefcase'));
+
+        front.before(media);
+        photo.append(front);
+        media.append(photo, marker);
+        addArtworkPreview(media, 'evl-sector-focused', `Preview ${sector} work sector`);
+    });
+    const enquiry = document.querySelector('.home [data-id="101d4e2"]');
+    const enquiryTitle = document.querySelector('.home [data-id="267690c"]');
+    const enquiryHeading = enquiryTitle?.querySelector('h2');
+    const enquiryLayout = enquiry?.querySelector('.e-con-inner');
+    const enquiryOptions = [
+        {
+            id: 'work', panel: enquiry?.querySelector('[data-id="b3273b4"]'),
+            label: 'Looking for work', audience: 'Work permit support', icon: 'briefcase',
+            title: 'Work permit enquiry', intro: 'Share your preferred destination and type of work.',
+            message: 'Destination and type of work', submit: 'Send work enquiry',
+        },
+        {
+            id: 'hire', panel: enquiry?.querySelector('[data-id="ae4f933"]'),
+            label: 'Hiring workers', audience: 'Employers and agencies', icon: 'users',
+            title: 'Hiring enquiry', intro: 'Share the roles you need to fill, the work location, and how many people you need.',
+            message: 'Roles, location and number of workers', submit: 'Send hiring enquiry',
+        },
+    ];
+
+    if (enquiryLayout && enquiryHeading && enquiryOptions.every(({ panel }) => panel?.querySelector('form'))) {
+        const sidebar = document.createElement('div');
+        sidebar.className = 'evl-enquiry-sidebar';
+        enquiryHeading.id = 'how-can-we-help';
+        enquiryHeading.classList.add('evl-enquiry-heading');
+        enquiryHeading.tabIndex = -1;
+        sidebar.append(enquiryHeading);
+
+        const prompt = document.createElement('p');
+        prompt.className = 'evl-enquiry-prompt';
+        prompt.textContent = 'Choose the enquiry that fits what you need.';
+        const tabs = document.createElement('div');
+        tabs.className = 'evl-enquiry-tabs';
+        tabs.setAttribute('role', 'tablist');
+        tabs.setAttribute('aria-label', 'Enquiry type');
+        tabs.setAttribute('aria-orientation', 'vertical');
+        const panels = document.createElement('div');
+        panels.className = 'evl-enquiry-panels';
+        const route = document.createElement('span');
+        route.className = 'evl-enquiry-route';
+        route.setAttribute('aria-hidden', 'true');
+        route.append(artworkIcon('plane'));
+
+        const controls = enquiryOptions.map(({ id, panel, label, audience, icon, title, intro, message, submit }) => {
+            const tab = document.createElement('button');
+            tab.type = 'button';
+            tab.className = 'evl-enquiry-tab';
+            tab.id = `evl-enquiry-tab-${id}`;
+            tab.setAttribute('role', 'tab');
+            tab.setAttribute('aria-controls', `evl-enquiry-panel-${id}`);
+            const tabCopy = document.createElement('span');
+            const tabLabel = document.createElement('strong');
+            tabLabel.textContent = label;
+            const tabAudience = document.createElement('small');
+            tabAudience.textContent = audience;
+            tabCopy.append(tabLabel, tabAudience);
+            const arrow = document.createElement('span');
+            arrow.className = 'evl-enquiry-arrow';
+            arrow.setAttribute('aria-hidden', 'true');
+            arrow.textContent = '→';
+            tab.append(artworkIcon(icon), tabCopy, arrow);
+            tabs.append(tab);
+
+            panel.id = `evl-enquiry-panel-${id}`;
+            panel.setAttribute('role', 'tabpanel');
+            panel.setAttribute('aria-labelledby', tab.id);
+            const head = document.createElement('div');
+            head.className = 'evl-enquiry-panel-head';
+            const h3 = document.createElement('h3');
+            h3.textContent = title;
+            const explanation = document.createElement('p');
+            explanation.textContent = intro;
+            head.append(h3, explanation);
+            panel.querySelector('.elementor-widget-heading')?.remove();
+            panel.prepend(head);
+
+            const form = panel.querySelector('form');
+            const labels = [...form.querySelectorAll('label[for]')];
+            form.querySelectorAll('.elementor-field[id]').forEach((field) => {
+                const label = labels.find((item) => item.htmlFor === field.id);
+                field.id = `evl-${id}-${field.id}`;
+                if (label) label.htmlFor = field.id;
+            });
+            const note = form.querySelector('textarea');
+            if (note?.labels[0]) {
+                note.labels[0].textContent = message;
+                note.removeAttribute('placeholder');
+            }
+            form.querySelector('input[type="tel"]')?.setAttribute('placeholder', 'Include country code');
+            const send = form.querySelector('button[type="submit"] .elementor-button-text');
+            if (send) send.textContent = submit;
+            panels.append(panel);
+            return { id, tab, panel };
+        });
+
+        function selectEnquiry(index, focus = false) {
+            controls.forEach(({ tab, panel }, position) => {
+                const selected = index === position;
+                tab.tabIndex = selected ? 0 : -1;
+                tab.setAttribute('aria-selected', String(selected));
+                panel.hidden = !selected;
+            });
+            enquiry.dataset.enquiryType = controls[index].id;
+            if (focus) controls[index].tab.focus();
+        }
+
+        controls.forEach(({ tab }, index) => {
+            tab.addEventListener('click', () => selectEnquiry(index));
+            tab.addEventListener('keydown', (event) => {
+                const choices = { ArrowUp: index - 1, ArrowDown: index + 1, Home: 0, End: controls.length - 1 };
+                const next = choices[event.key];
+                if (next === undefined) return;
+                event.preventDefault();
+                selectEnquiry((next + controls.length) % controls.length, true);
+            });
+        });
+
+        sidebar.append(prompt, tabs, route);
+        enquiryLayout.append(sidebar, panels);
+        enquiry.classList.add('evl-enquiry-area');
+        enquiry.setAttribute('role', 'region');
+        enquiry.setAttribute('aria-labelledby', enquiryHeading.id);
+        enquiryTitle.hidden = true;
+        selectEnquiry(0);
+    }
+
+    const motionGroups = {
+        hero: '.home [data-id="1c183f3"]',
+        'hero-photo': '.home [data-id="5035c39"]',
+        heading: '[data-elementor-type="wp-page"] .elementor-widget-heading :is(h1, h2, h3).elementor-heading-title:not([data-id="1c183f3"] *, [data-id="7d7d0d5"] *)',
+        step: '.evl-country-page [data-elementor-type="wp-page"] > .e-con:nth-child(2) h4.elementor-heading-title',
+        destination: '[data-id="cc1b98e"] .elementor-flip-box',
+        sector: '[data-id="99782dd"] .elementor-flip-box',
+        'visa-feature': '.evl-visa-media',
+        proof: '.evl-proof-card',
+        portrait: '.team-block-one > .inner-box',
+        story: '.news-block-one > .inner-box',
+        form: ':is([data-id="101d4e2"], [data-id="f2c620d"]) > .e-con-inner > .e-con',
+        enquiry: '.evl-enquiry-area',
+        artwork: '.elementor-2295 [data-id="ab75f54"] .elementor-widget-image',
+        'office-map': ':is([data-id="c2e5dd5"], [data-id="0cb3363"]) .elementor-widget-google_maps',
+        'office-details': ':is([data-id="c2e5dd5"], [data-id="0cb3363"]) .elementor-widget-icon-list',
+        visit: '.home [data-id="7d7d0d5"]',
+        'footer-column': '.elementor-location-footer [data-id="f2cc513"] > .e-con-inner > .e-con',
+    };
+    const canAnimate = motionPreference.matches && 'IntersectionObserver' in window;
+
+    const countedProofs = new WeakSet();
+    function countHighlights(section) {
+        if (countedProofs.has(section)) return;
+        countedProofs.add(section);
+
+        const flight = section.querySelector('.evl-proof-route');
+        const figures = [...section.querySelectorAll('[data-evl-count]')].map((display) => {
+            const total = Number(display.dataset.evlCount);
+            const isMillions = total >= 1000000;
+            const formatter = new Intl.NumberFormat('en-GB', { maximumFractionDigits: isMillions ? 2 : 0 });
+            return { display, total, isMillions, formatter, finalValue: display.textContent };
+        });
+        const start = performance.now();
+
+        function frame(time) {
+            const progress = motionPreference.matches ? Math.max(0, Math.min(1, (time - start) / 1450)) : 1;
+            const eased = 1 - (1 - progress) ** 3;
+            flight?.style.setProperty('--evl-proof-flight', `${eased * 100}%`);
+
+            figures.forEach(({ display, total, isMillions, formatter, finalValue }) => {
+                const current = Math.floor(total * eased);
+                const formatted = isMillions
+                    ? `${formatter.format(Math.floor(current / 10000) / 100)}M+`
+                    : `${formatter.format(current)}+`;
+                const next = progress === 1 ? finalValue : formatted;
+                if (display.textContent !== next) display.textContent = next;
+            });
+            if (progress < 1) requestAnimationFrame(frame);
+        }
+
+        requestAnimationFrame(frame);
+    }
+
+    // One observer for all sections. Targets are visible before their animation starts.
+    const observer = canAnimate ? new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(({ isIntersecting, target }) => {
+            if (!isIntersecting) return;
+            target.classList.add('evl-motion-seen');
+            if (target.classList.contains('evl-proof-metric')) {
+                const proof = target.closest('.evl-why-choose');
+                if (proof) countHighlights(proof);
+            }
+            currentObserver.unobserve(target);
+        });
+    }, { rootMargin: '0px 0px -6% 0px' }) : null;
+
+    Object.entries(motionGroups).forEach(([effect, selector]) => {
+        document.querySelectorAll(selector).forEach((target) => {
+            target.dataset.evlMotion = effect;
+            observer?.observe(target);
+        });
+    });
+
+    const visit = document.querySelector('.home [data-id="7d7d0d5"]');
+    const contact = visit?.querySelector('[data-id="3a829b3"]');
+    const map = visit?.querySelector('[data-id="a7794e5"]');
+    const frame = map?.querySelector('iframe[src]');
+    if (!contact || !map || !frame) return;
+
+    const heading = contact.querySelector('h2');
+    if (heading) {
+        heading.id = 'contact-or-visit-us';
+        visit.setAttribute('role', 'region');
+        visit.setAttribute('aria-labelledby', heading.id);
+    }
+
+    // Keep reading and keyboard order aligned with the visual order.
+    map.before(contact);
+    contact.querySelectorAll('.elementor-icon-list-item').forEach((row) => {
+        const text = row.querySelector('.elementor-icon-list-text');
+        if (!text) return;
+
+        const value = text.textContent.trim();
+        const isPhone = row.querySelector('.fa-phone-alt');
+        const isEmail = row.querySelector('.fa-envelope');
+
+        if (!row.querySelector('a') && (isPhone || isEmail)) {
+            const link = document.createElement('a');
+            link.href = isPhone ? `tel:${value.replace(/[^\d+]/g, '')}` : `mailto:${value}`;
+            link.append(...row.childNodes);
+            row.append(link);
+        }
+
+        const label = document.createElement('span');
+        label.className = 'evl-visit-label';
+        label.textContent = 'Office';
+        if (isPhone) label.textContent = 'Phone';
+        if (isEmail) label.textContent = 'Email';
+        if (/\bBonn\b/i.test(value)) label.textContent = 'Bonn headquarters';
+        if (/\bWarszawa\b|\bWarsaw\b/i.test(value)) label.textContent = 'Warsaw office';
+        const details = document.createElement('span');
+        details.className = 'evl-visit-value';
+        details.textContent = value;
+        text.replaceChildren(label, details);
+    });
+
+    const mapUrl = new URL(frame.src);
+    mapUrl.searchParams.delete('output');
+
+    const mapHeader = document.createElement('div');
+    mapHeader.className = 'evl-visit-map-header';
+    const mapTitle = document.createElement('strong');
+    mapTitle.className = 'evl-visit-map-title';
+    mapTitle.textContent = 'Bonn HQ';
+    const mapLink = document.createElement('a');
+    mapLink.className = 'evl-visit-map-link';
+    mapLink.href = mapUrl.href;
+    mapLink.target = '_blank';
+    mapLink.rel = 'noopener noreferrer';
+    mapLink.textContent = 'Open in Google Maps';
+    mapLink.setAttribute('aria-label', 'Open in Google Maps: Bonn headquarters (opens in a new tab)');
+    mapHeader.append(mapTitle, mapLink);
+    map.prepend(mapHeader);
+
+    const mapWidget = frame.closest('.elementor-widget-google_maps');
+    const embedUrl = frame.src;
+    frame.removeAttribute('src');
+    mapWidget.id = 'evl-bonn-interactive-map';
+    mapWidget.hidden = true;
+
+    const mapPreview = document.createElement('div');
+    mapPreview.className = 'evl-visit-map-preview';
+    const marker = document.createElement('span');
+    marker.className = 'evl-visit-preview-marker';
+    marker.setAttribute('aria-hidden', 'true');
+    const markerIcon = document.createElement('i');
+    markerIcon.className = 'fas fa-map-marker-alt';
+    marker.append(markerIcon);
+    const location = document.createElement('strong');
+    location.textContent = 'Bonn, Germany';
+    const address = document.createElement('span');
+    address.textContent = frame.title.replace(/^HQ-\s*BONN,\s*/i, '');
+    mapPreview.append(marker, location, address);
+    mapWidget.before(mapPreview);
+
+    const mapToggle = document.createElement('button');
+    mapToggle.type = 'button';
+    mapToggle.className = 'evl-visit-map-toggle';
+    mapToggle.textContent = 'Show interactive map';
+    mapToggle.setAttribute('aria-expanded', 'false');
+    mapToggle.setAttribute('aria-controls', mapWidget.id);
+    mapToggle.addEventListener('click', () => {
+        const opening = mapWidget.hidden;
+        if (opening && !frame.hasAttribute('src')) frame.src = embedUrl;
+        mapWidget.hidden = !opening;
+        mapPreview.hidden = opening;
+        mapToggle.setAttribute('aria-expanded', String(opening));
+        mapToggle.textContent = opening ? 'Hide interactive map' : 'Show interactive map';
+    });
+    map.append(mapToggle);
+})();

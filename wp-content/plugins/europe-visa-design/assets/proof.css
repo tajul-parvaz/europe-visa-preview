@@ -1,0 +1,250 @@
+/* The company highlights sit between the work-sector grid and the enquiry section. */
+.evl-design .evl-why-choose {
+    padding: var(--evl-section) var(--evl-gutter);
+    border-block-start: 1px solid #dfeaf1;
+    background: radial-gradient(ellipse at 85% 19%, #e3f0f8, transparent 68%), #f8fbfd;
+}
+
+.evl-why-choose-inner {
+    display: grid;
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    gap: clamp(1.55rem, 5vw, 5rem);
+    align-items: center;
+    width: min(100%, var(--evl-max));
+    margin-inline: auto;
+}
+
+.evl-design .evl-why-choose-intro h2 {
+    max-width: 18ch;
+    margin: 0 0 .85rem;
+    color: var(--evl-ink);
+    font: 760 clamp(1.9rem, 4vw, 3.15rem)/1.07 var(--evl-font);
+    letter-spacing: -.05em;
+    text-wrap: balance;
+    scroll-margin-block-start: 2rem;
+}
+
+.evl-why-choose-intro p {
+    max-width: 49ch;
+    margin: 0;
+    color: var(--evl-body);
+    font-size: clamp(.97rem, 1.55vw, 1.09rem);
+    line-height: 1.65;
+    text-wrap: pretty;
+}
+
+.evl-proof-route {
+    position: relative;
+    display: block;
+    width: min(12.8rem, 72%);
+    height: 2.45rem;
+    margin-block-start: 1.35rem;
+}
+
+.evl-proof-route::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px dashed #7baebf;
+    border-radius: 50%;
+    clip-path: inset(0 0 46% 0);
+}
+
+.evl-proof-route::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto -.12rem;
+    width: .43rem;
+    height: .43rem;
+    border-radius: 50%;
+    background: #4b96ae;
+}
+
+.evl-proof-route i {
+    position: absolute;
+    z-index: 1;
+    inset: 50% auto auto var(--evl-proof-flight, 0%);
+    display: grid;
+    width: 1.8rem;
+    height: 1.8rem;
+    place-items: center;
+    border: 1px solid #a7cfdf;
+    border-radius: 50%;
+    background: #e6f4f9;
+    color: #155e81;
+    font-size: .79rem;
+    transform: translate(-50%, -50%) rotate(-12deg);
+}
+
+@supports (offset-path: ellipse(50% 50% at 50% 50%)) {
+    .evl-proof-route i {
+        inset: 0 auto auto 0;
+        offset-path: ellipse(50% 50% at 50% 50%);
+        offset-distance: calc(50% + var(--evl-proof-flight, 0%) / 2);
+        offset-rotate: 0deg;
+        transform: rotate(-12deg);
+    }
+}
+
+.evl-design .evl-proof-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.67rem, 1.7vw, 1.25rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.evl-design .evl-proof-card {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 7.8rem;
+    gap: clamp(.63rem, 1.5vw, 1.1rem);
+    align-items: center;
+    margin: 0;
+    padding: clamp(.84rem, 2.3vw, 1.55rem);
+    border: 1px solid #d6e5ee;
+    border-radius: .98rem;
+    background: linear-gradient(150deg, #fff 40%, #f1f8fb);
+    box-shadow: 0 9px 22px rgb(22 57 81 / 6%);
+}
+
+.evl-proof-card::after {
+    content: "";
+    position: absolute;
+    inset-block-end: .68rem;
+    inset-inline-start: clamp(.84rem, 2.3vw, 1.55rem);
+    width: 1.45rem;
+    height: 2px;
+    border-radius: .25rem;
+    background: #2889a9;
+    transform-origin: left center;
+}
+
+.evl-proof-icon {
+    display: grid;
+    flex: none;
+    width: clamp(2.2rem, 4vw, 3rem);
+    height: clamp(2.2rem, 4vw, 3rem);
+    place-items: center;
+    border: 1px solid #cfe7f1;
+    border-radius: .77rem;
+    background: #e5f3f9;
+    color: #165e81;
+    font-size: clamp(.88rem, 1.65vw, 1.26rem);
+}
+
+.evl-proof-copy { min-width: 0; }
+.evl-proof-copy strong,
+.evl-proof-copy > span { display: block; }
+
+.evl-proof-copy strong {
+    color: var(--evl-ink);
+    font: 750 clamp(1.15rem, 2.44vw, 2.1rem)/1.14 var(--evl-font);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.055em;
+    overflow-wrap: anywhere;
+}
+
+.evl-proof-copy > span {
+    margin-block-start: .2rem;
+    color: #3c5970;
+    font-size: .86rem;
+    font-weight: 580;
+    line-height: 1.35;
+}
+
+.evl-proof-card:last-child .evl-proof-copy strong {
+    font-size: clamp(1.12rem, 2.15vw, 1.8rem);
+}
+
+.evl-design .evl-proof-metric {
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 10.1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .65rem;
+    padding-block-end: 1.5rem;
+    border-color: #284a63;
+    background: radial-gradient(ellipse at 98% 0%, #2b6380, transparent 68%), #112b44;
+    box-shadow: 0 10px 24px rgb(22 57 81 / 17%);
+}
+
+.evl-design .evl-proof-metric:nth-child(2) {
+    background: radial-gradient(ellipse at 98% 0%, #357f96, transparent 70%), #14374e;
+}
+
+.evl-proof-metric::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -42% -20% auto auto;
+    width: 75%;
+    height: 100%;
+    border: 1px dashed rgb(171 223 239 / 55%);
+    border-radius: 50%;
+    transform: rotate(-23deg);
+    pointer-events: none;
+}
+
+.evl-proof-metric::after { background: #89d9ee; }
+
+.evl-proof-metric .evl-proof-icon {
+    border-color: #628fa6;
+    background: #234961;
+    color: #b7eefb;
+}
+
+.evl-proof-metric .evl-proof-copy strong {
+    color: #fff;
+    font-size: clamp(1.43rem, 3.8vw, 2.94rem);
+    white-space: nowrap;
+}
+
+.evl-proof-metric .evl-proof-copy > span { color: #d3ebf7; }
+
+.evl-proof-accessible {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (max-width: 64rem) {
+    .evl-why-choose-inner { grid-template-columns: minmax(0, 1fr); }
+    .evl-design .evl-why-choose-intro h2 { max-width: 20ch; }
+    .evl-proof-route {
+        width: min(10.5rem, 65%);
+        height: 2rem;
+        margin-block-start: .95rem;
+    }
+}
+
+@media (max-width: 34rem) {
+    .evl-design .evl-proof-card {
+        min-height: 7.7rem;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-block-end: 1.2rem;
+    }
+    .evl-design .evl-proof-metric { min-height: 8.6rem; }
+    .evl-proof-copy > span { font-size: .8rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .evl-proof-card.evl-motion-seen::after {
+        animation: evl-accent-line .6s var(--evl-motion-ease, ease-out) backwards;
+    }
+    .evl-proof-card.evl-motion-seen .evl-proof-icon {
+        animation: evl-proof-icon-arrive .6s var(--evl-motion-ease, ease-out) backwards;
+    }
+    @keyframes evl-proof-icon-arrive {
+        from { transform: translateY(.36rem) scale(.93); }
+        to { transform: none; }
+    }
+}

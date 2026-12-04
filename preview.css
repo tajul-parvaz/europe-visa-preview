@@ -1,0 +1,4 @@
+
+.evl-preview-banner { padding: .3rem .6rem; background: #e2edf6; color: #173751; text-align: center; font: 675 .75rem/1.4 system-ui, sans-serif; }
+.evl-preview-form-note { flex-basis: 100%; margin: .55rem 0 0; color: inherit; font: 550 .78rem/1.4 system-ui, sans-serif; }
+.evl-preview-toast { position: fixed; z-index: 1003; inset: auto max(5rem, 12vw) 1rem 1rem; width: fit-content; max-width: calc(100% - 7rem); padding: .6rem .8rem; border-radius: .55rem; background: #11253e; color: #fff; font: 600 .85rem/1.4 system-ui, sans-serif; }

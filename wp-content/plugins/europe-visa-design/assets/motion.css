@@ -1,0 +1,317 @@
+/* Replace overlapping Visarzo entries on these cards with the site's one-time motion.
+   Content stays visible even when the observer or the theme's JavaScript is unavailable. */
+.evl-design :is(.team-block-one, .news-block-one).wow {
+    animation: none !important;
+    visibility: visible !important;
+}
+
+.evl-design :is([data-evl-motion="heading"], [data-evl-motion="step"])::after {
+    content: "";
+    display: block;
+    width: 2rem;
+    height: .17rem;
+    margin-block-start: .55rem;
+    border-radius: 2rem;
+    background: #2389ad;
+    transform-origin: left center;
+}
+
+.evl-design.home .elementor-2475 [data-evl-motion="heading"]::after,
+.evl-design :is([data-id="c2e5dd5"], [data-id="0cb3363"]) [data-evl-motion="heading"]::after,
+.evl-design.evl-country-page [data-elementor-type="wp-page"] > .e-con:first-child [data-evl-motion="heading"]::after,
+.evl-design .elementor-3311 [data-id="f9646a8"] [data-evl-motion="heading"]::after {
+    margin-inline: auto;
+    transform-origin: center;
+}
+
+.evl-design.evl-country-page [data-elementor-type="wp-page"] > .e-con:first-child [data-evl-motion="heading"]::after,
+.evl-design .elementor-3311 [data-id="f9646a8"] [data-evl-motion="heading"]::after {
+    background: var(--evl-aqua);
+}
+
+.evl-design.evl-country-page [data-elementor-type="wp-page"] > .e-con:nth-child(2) h4[data-evl-motion="step"]::after {
+    width: 1.8rem;
+    background: linear-gradient(90deg, #2389ad 73%, transparent 73% 83%, #2389ad 83%);
+}
+
+.evl-design [data-id="35d1866"] [data-evl-motion="heading"]::after {
+    width: 3.25rem;
+    background: linear-gradient(90deg, #2389ad 74%, transparent 74% 84%, #086589 84%);
+}
+
+.evl-design [data-id="ec19c52"] [data-evl-motion="heading"]::after {
+    width: 2.85rem;
+    background: repeating-linear-gradient(90deg, #2389ad 0 .58rem, transparent .58rem .75rem);
+}
+
+.evl-design [data-id="267690c"] [data-evl-motion="heading"]::after {
+    width: 2.65rem;
+    background: linear-gradient(90deg, #2389ad 44%, transparent 44% 56%, #086589 56%);
+}
+
+.evl-design [data-evl-motion="story"] .lower-content {
+    position: relative;
+}
+
+.evl-design [data-evl-motion="story"] .lower-content::before,
+.evl-design [data-evl-motion="footer-column"] h5.elementor-heading-title::after {
+    content: "";
+    display: block;
+    width: 2.2rem;
+    height: .14rem;
+    border-radius: 2rem;
+    transform-origin: left center;
+}
+
+.evl-design [data-evl-motion="story"] .lower-content::before {
+    position: absolute;
+    inset-inline-start: 1.5rem;
+    inset-block-start: 0;
+    background: #2389ad;
+    pointer-events: none;
+}
+
+.evl-design [data-evl-motion="footer-column"] h5.elementor-heading-title::after {
+    margin-block-start: .45rem;
+    background: #78ccdf;
+}
+
+.evl-design :is(.elementor, .sidebar-page-container) :is([data-evl-motion="destination"], [data-evl-motion="sector"], [data-evl-motion="portrait"], [data-evl-motion="story"]):focus-within,
+.evl-design .elementor .elementor-element[data-evl-motion="form"].e-con:focus-within {
+    border-color: #80b4ce;
+    box-shadow: 0 0 0 2px rgb(35 135 176 / 14%), var(--evl-shadow);
+}
+
+.evl-design .elementor [data-evl-motion="form"] .elementor-widget-form .elementor-form .elementor-field:focus {
+    border-color: #13759b;
+    box-shadow: 0 0 0 3px rgb(35 135 176 / 15%);
+}
+
+.evl-design .elementor-location-header .elementor-nav-menu--main a.elementor-item::after {
+    content: "";
+    position: absolute;
+    inset-inline: .5rem;
+    inset-block-end: .38rem;
+    height: 2px;
+    background: #167da5;
+    border-radius: 1rem;
+    opacity: 1;
+    pointer-events: none;
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+.evl-design .elementor-location-header .elementor-nav-menu--main a.elementor-item:is(:hover, :focus-visible)::after {
+    transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .evl-design {
+        --evl-motion-ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    /* The hero's photo makes the entrance. The heading and message stay still. */
+    .evl-design [data-evl-motion="hero-photo"] {
+        position: relative;
+        overflow: hidden;
+    }
+    .evl-design [data-evl-motion="hero-photo"].evl-motion-seen {
+        animation: evl-hero-photo .78s var(--evl-motion-ease);
+    }
+    .evl-design [data-evl-motion="hero-photo"].evl-motion-seen::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        background: linear-gradient(117deg, transparent 33%, rgb(181 231 255 / 27%) 50%, transparent 67%);
+        animation: evl-photo-light .82s ease-out .12s both;
+    }
+
+    .evl-design [data-evl-motion="hero"].evl-motion-seen [data-id="2470a54"] .elementor-heading-title::before,
+    .evl-design :is([data-evl-motion="heading"], [data-evl-motion="step"]).evl-motion-seen::after,
+    .evl-design [data-evl-motion="visit"].evl-motion-seen [data-id="3a829b3"] h2::after {
+        animation: evl-accent-line .6s var(--evl-motion-ease) backwards;
+    }
+    .evl-design [data-evl-motion="hero"] [data-id="2470a54"] .elementor-heading-title::before {
+        transform-origin: left center;
+    }
+
+    .evl-design :is([data-evl-motion="destination"], [data-evl-motion="sector"], [data-evl-motion="portrait"], [data-evl-motion="story"]).evl-motion-seen,
+    .evl-design [data-evl-motion="footer-column"].evl-motion-seen,
+    .evl-design [data-evl-motion="visit"].evl-motion-seen :is(.elementor-icon-list-item, [data-id="a7794e5"]) {
+        animation: evl-place-in .58s var(--evl-motion-ease) var(--evl-motion-delay, 0s) backwards;
+    }
+
+    .evl-design :is([data-evl-motion="destination"], [data-evl-motion="sector"], [data-evl-motion="portrait"], [data-evl-motion="story"], [data-evl-motion="form"]).evl-motion-seen:focus-within {
+        animation: none;
+    }
+
+    .evl-design :is([data-id="cc1b98e"], [data-id="99782dd"]) > .e-con-inner > :nth-child(3n + 2) {
+        --evl-motion-delay: .065s;
+    }
+    .evl-design :is([data-id="cc1b98e"], [data-id="99782dd"]) > .e-con-inner > :nth-child(3n) {
+        --evl-motion-delay: .13s;
+    }
+    .evl-design [data-evl-motion="form"].evl-motion-seen {
+        animation: evl-form-arrive .57s var(--evl-motion-ease) var(--evl-motion-delay, 0s) backwards;
+    }
+    .evl-design [data-evl-motion="form"].evl-motion-seen:focus-within { animation: none; }
+    .evl-design [data-evl-motion="form"]:nth-child(2) { --evl-motion-delay: .08s; }
+
+    @media (min-width: 48rem) {
+        .evl-design [data-evl-motion="form"]:first-child { --evl-form-offset: -.62rem; }
+        .evl-design [data-evl-motion="form"]:nth-child(2) { --evl-form-offset: .62rem; }
+        .evl-design [data-evl-motion="form"] { --evl-form-lift: 0rem; }
+    }
+
+    .evl-design [data-evl-motion="hero"].evl-motion-seen .elementor-button-icon {
+        animation: evl-plane-nudge .64s var(--evl-motion-ease) .27s both;
+    }
+
+    .evl-design [data-evl-motion="destination"].evl-motion-seen .elementor-flip-box__front {
+        animation: evl-destination-reveal .68s var(--evl-motion-ease) var(--evl-motion-delay, 0s) backwards;
+    }
+    .evl-design [data-evl-motion="sector"].evl-motion-seen .elementor-flip-box__front {
+        animation: evl-sector-color .72s ease-out var(--evl-motion-delay, 0s) backwards;
+    }
+    .evl-design [data-evl-motion="portrait"].evl-motion-seen .image-box img {
+        animation: evl-portrait-settle .72s var(--evl-motion-ease) backwards;
+    }
+    .evl-design [data-evl-motion="story"].evl-motion-seen .lower-content::before {
+        animation: evl-accent-line .63s var(--evl-motion-ease) .1s backwards;
+    }
+    .evl-design [data-evl-motion="artwork"].evl-motion-seen img {
+        animation: evl-artwork-open .72s var(--evl-motion-ease) backwards;
+    }
+    .evl-design [data-evl-motion="office-map"].evl-motion-seen .elementor-custom-embed {
+        animation: evl-office-frame .66s var(--evl-motion-ease) backwards;
+    }
+    .evl-design [data-evl-motion="office-details"].evl-motion-seen .elementor-icon-list-item {
+        animation: evl-office-row .55s var(--evl-motion-ease) var(--evl-office-delay, 0s) backwards;
+    }
+    .evl-design [data-evl-motion="office-details"] .elementor-icon-list-item:nth-child(2) { --evl-office-delay: .075s; }
+    .evl-design [data-evl-motion="office-details"] .elementor-icon-list-item:nth-child(n + 3) { --evl-office-delay: .15s; }
+
+    .evl-design [data-evl-motion="footer-column"].evl-motion-seen h5.elementor-heading-title::after {
+        animation: evl-accent-line .61s var(--evl-motion-ease) .1s backwards;
+    }
+
+    .evl-design [data-evl-motion="visit"] .elementor-icon-list-item:nth-child(2) { --evl-motion-delay: .10s; }
+    .evl-design [data-evl-motion="visit"] .elementor-icon-list-item:nth-child(3) { --evl-motion-delay: .18s; }
+    .evl-design [data-evl-motion="visit"] .elementor-icon-list-item:nth-child(4) { --evl-motion-delay: .26s; }
+    .evl-design [data-evl-motion="visit"] [data-id="a7794e5"] { --evl-motion-delay: .14s; }
+    .evl-design [data-evl-motion="visit"].evl-motion-seen .evl-visit-map-title::before,
+    .evl-design [data-evl-motion="visit"].evl-motion-seen .evl-visit-preview-marker {
+        animation: evl-visit-pin 1.2s ease-out .44s 2;
+    }
+
+    .evl-design :is([data-evl-motion="destination"], [data-evl-motion="sector"], [data-evl-motion="portrait"], [data-evl-motion="story"]),
+    .evl-design [data-evl-motion="form"] {
+        transition: border-color .2s ease, box-shadow .22s ease, transform .22s var(--evl-motion-ease);
+    }
+
+    .evl-design [data-evl-motion="form"] .elementor-form .elementor-field,
+    .evl-design [data-evl-motion="visit"] .elementor-icon-list-item > a,
+    .evl-design :is(.evl-visit-map-link, .evl-visit-map-toggle),
+    .evl-design .elementor a.elementor-button {
+        transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, color .18s ease;
+    }
+
+    .evl-design .elementor-location-header .elementor-nav-menu--main a.elementor-item::after,
+    .evl-design .evl-visit-map-link::after,
+    .evl-design.home .elementor .elementor-flip-box a.elementor-flip-box__button::after {
+        transition: transform .18s var(--evl-motion-ease);
+    }
+
+    .evl-design .evl-visit-map-link:is(:hover, :focus-visible)::after { transform: translate(.12rem, -.12rem); }
+    .evl-design.home .elementor .elementor-flip-box a.elementor-flip-box__button:is(:hover, :focus-visible)::after {
+        transform: translateX(.2rem);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .evl-design :is([data-evl-motion="destination"], [data-evl-motion="sector"], [data-evl-motion="portrait"]):hover:not(:focus-within),
+        .evl-design.blog [data-evl-motion="story"]:hover:not(:focus-within),
+        .evl-design.home [data-evl-motion="story"]:hover:not(:focus-within) {
+            transform: translateY(-.22rem);
+            box-shadow: 0 14px 28px rgb(17 37 62 / 13%);
+            border-color: #a9cadc;
+        }
+    }
+
+    @keyframes evl-hero-photo {
+        from { transform: translateY(.62rem) scale(.978); }
+        to { transform: none; }
+    }
+
+    @keyframes evl-photo-light {
+        from { opacity: 0; transform: translateX(-82%); }
+        27% { opacity: .46; }
+        to { opacity: 0; transform: translateX(82%); }
+    }
+
+    @keyframes evl-accent-line {
+        from { transform: scaleX(.24); }
+        to { transform: scaleX(1); }
+    }
+
+    @keyframes evl-place-in {
+        from { transform: translateY(.55rem); }
+        to { transform: none; }
+    }
+
+    @keyframes evl-plane-nudge {
+        from, to { transform: none; }
+        43% { transform: translate(.24rem, -.23rem); }
+    }
+
+    @keyframes evl-destination-reveal {
+        from { clip-path: inset(0 0 19% 0 round 1rem 1rem 0 0); }
+        to { clip-path: inset(0 round 1rem 1rem 0 0); }
+    }
+
+    @keyframes evl-sector-color {
+        from { filter: saturate(.55); }
+        to { filter: saturate(1); }
+    }
+
+    @keyframes evl-portrait-settle {
+        from { transform: scale(.965); }
+        to { transform: none; }
+    }
+
+    @keyframes evl-artwork-open {
+        from { clip-path: inset(0 2.5%); }
+        to { clip-path: inset(0); }
+    }
+
+    @keyframes evl-office-frame {
+        from { transform: translateY(.42rem) scale(.985); }
+        to { transform: none; }
+    }
+
+    @keyframes evl-office-row {
+        from { transform: translateX(-.42rem); }
+        to { transform: none; }
+    }
+
+    @keyframes evl-form-arrive {
+        from { transform: translate(var(--evl-form-offset, 0rem), var(--evl-form-lift, .48rem)); }
+        to { transform: none; }
+    }
+
+    @keyframes evl-visit-pin {
+        from { box-shadow: 0 0 0 .13rem rgb(156 232 250 / 38%); }
+        to { box-shadow: 0 0 0 .43rem rgb(156 232 250 / 0%); }
+    }
+}
+
+/* Stop legacy effects on supported design surfaces for people who reduce motion. */
+@media (prefers-reduced-motion: reduce) {
+    .evl-design .elementor-location-header .elementor-nav-menu__container,
+    .evl-design .elementor .elementor-button,
+    .evl-design :is(.team-block-one, .news-block-one) .inner-box * {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}

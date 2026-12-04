@@ -1,0 +1,482 @@
+/* Carry the plane in the company logo through the homepage and destination cards. */
+.evl-design .evl-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+    align-items: center;
+}
+
+.evl-design .evl-explore-destinations {
+    display: inline-flex;
+    min-height: 3rem;
+    margin-block-start: .2rem;
+    padding: .65rem .95rem;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    border: 1px solid #7697af;
+    border-radius: .6rem;
+    color: #e8f6ff;
+    font: 650 .9rem/1.25 var(--evl-font);
+}
+
+.evl-design .evl-explore-destinations:is(:hover, :focus-visible) {
+    background: #254a65;
+    border-color: var(--evl-aqua);
+    color: #fff;
+}
+
+.evl-design .evl-explore-destinations i {
+    color: var(--evl-aqua);
+    font-size: .88rem;
+    transform: rotate(-20deg);
+}
+
+.evl-design [data-evl-motion="hero-photo"] {
+    position: relative;
+    overflow: hidden;
+}
+
+.evl-hero-flight {
+    position: absolute;
+    z-index: 1;
+    inset: 13% 11% 22%;
+    transform: rotate(-19deg);
+    pointer-events: none;
+}
+
+.evl-hero-flight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px dashed rgb(207 244 255 / 78%);
+    border-radius: 50%;
+    clip-path: inset(0 0 45% 0);
+}
+
+.evl-hero-flight::before {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto -.2rem;
+    width: .43rem;
+    height: .43rem;
+    border: 1px solid #bdf1fb;
+    border-radius: 50%;
+    background: #214766;
+    box-shadow: 0 0 0 .16rem rgb(18 52 75 / 45%);
+}
+
+.evl-flight-plane {
+    position: absolute;
+    z-index: 1;
+    inset: 4% 12% auto auto;
+    display: grid;
+    place-items: center;
+    width: clamp(1.7rem, 3.35vw, 2.85rem);
+    height: clamp(1.7rem, 3.35vw, 2.85rem);
+    border: 1px solid #d5faff;
+    border-radius: 50%;
+    background: #133853;
+    color: #a4effb;
+    box-shadow: 0 3px 14px rgb(5 26 44 / 40%);
+    font-size: clamp(.85rem, 1.6vw, 1.36rem);
+}
+
+@supports (offset-path: ellipse(50% 50% at 50% 50%)) {
+    .evl-flight-plane {
+        inset: 0 auto auto 0;
+        offset-path: ellipse(50% 50% at 50% 50%);
+        offset-distance: 91%;
+        offset-rotate: 0deg;
+    }
+}
+
+.evl-design #europe-destinations { scroll-margin-block-start: 1.5rem; }
+.evl-design #europe-destinations::after { display: none; }
+
+.evl-destination-route {
+    display: flex;
+    width: min(13rem, 52%);
+    margin: .85rem auto 0;
+    align-items: center;
+    gap: .53rem;
+    justify-content: center;
+    color: #107495;
+}
+
+.evl-destination-route::before,
+.evl-destination-route::after {
+    content: "";
+    flex: 1;
+    border-block-start: 1px dashed #6ba2b7;
+}
+
+.evl-destination-route i { transform: rotate(-13deg); }
+
+.evl-design.home .elementor-2475 [data-id="35d1866"] {
+    background: radial-gradient(ellipse at 50% 100%, #ecf7fb, transparent 80%), #f8fbfd;
+}
+
+.evl-design.home .elementor-2475 :is([data-id="cc1b98e"], [data-id="99782dd"]) {
+    --evl-card-photo-ratio: 4 / 3;
+}
+
+.evl-design.home .elementor-2475 [data-id="cc1b98e"] {
+    background: linear-gradient(#f2f9fc, #f8fbfd 71%, #fff);
+}
+
+.evl-design.home .elementor :is([data-id="cc1b98e"], [data-id="99782dd"]) .elementor-flip-box .elementor-flip-box__front {
+    aspect-ratio: var(--evl-card-photo-ratio);
+}
+
+.evl-destination-media,
+.evl-sector-media {
+    position: relative;
+    flex: 0 0 auto;
+    aspect-ratio: var(--evl-card-photo-ratio);
+    overflow: hidden;
+    border-radius: calc(var(--evl-radius) - 1px) calc(var(--evl-radius) - 1px) 0 0;
+    background: #16344e;
+}
+
+/* The reflected panels open onto the original photograph. */
+.evl-destination-photo,
+.evl-sector-photo,
+.evl-destination-mirrors,
+.evl-destination-mirror,
+.evl-destination-mirror::before,
+.evl-destination-mirror::after {
+    position: absolute;
+    inset: 0;
+}
+
+.evl-design.home .elementor :is([data-id="cc1b98e"], [data-id="99782dd"]) :is(.evl-destination-photo, .evl-sector-photo) .elementor-flip-box__front {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+}
+
+.evl-destination-mirrors {
+    perspective: 44rem;
+    pointer-events: none;
+}
+
+.evl-destination-mirror {
+    --evl-mirror-axis: 0, 1, 0;
+    --evl-mirror-mask: inset(0 50% 0 0);
+    --evl-mirror-hinge: left center;
+    --evl-mirror-in: -52deg;
+    --evl-mirror-out: 78deg;
+    opacity: 0;
+    clip-path: var(--evl-mirror-mask);
+    transform-origin: var(--evl-mirror-hinge);
+}
+
+.evl-destination-mirror:nth-child(2) {
+    --evl-mirror-mask: inset(0 0 0 50%);
+    --evl-mirror-hinge: right center;
+    --evl-mirror-in: 52deg;
+    --evl-mirror-out: -78deg;
+    --evl-mirror-delay: .07s;
+}
+
+.evl-destination-mirror::before {
+    content: "";
+    background: var(--evl-destination-image) var(--evl-destination-image-position, center) / cover no-repeat;
+    transform: scaleX(-1);
+}
+
+.evl-destination-mirror::after {
+    content: "";
+    background: linear-gradient(110deg, transparent 10%, rgb(167 228 246 / 28%) 50%, transparent 90%);
+}
+
+.evl-destination-media[data-arrival$="-reverse"] .evl-destination-mirror:first-child {
+    --evl-mirror-delay: .07s;
+}
+.evl-destination-media[data-arrival$="-reverse"] .evl-destination-mirror:nth-child(2) {
+    --evl-mirror-delay: 0s;
+}
+
+.evl-destination-media[data-arrival^="shutter"] .evl-destination-mirror {
+    --evl-mirror-axis: 1, 0, 0;
+    --evl-mirror-mask: inset(0 0 50% 0);
+    --evl-mirror-hinge: center top;
+    --evl-mirror-in: 52deg;
+    --evl-mirror-out: -78deg;
+}
+.evl-destination-media[data-arrival^="shutter"] .evl-destination-mirror:nth-child(2) {
+    --evl-mirror-mask: inset(50% 0 0 0);
+    --evl-mirror-hinge: center bottom;
+    --evl-mirror-in: -52deg;
+    --evl-mirror-out: 78deg;
+}
+
+.evl-destination-media[data-arrival^="diagonal"] .evl-destination-mirror {
+    --evl-mirror-axis: .24, 1, 0;
+    --evl-mirror-mask: polygon(0 0, 59% 0, 41% 100%, 0 100%);
+}
+.evl-destination-media[data-arrival^="diagonal"] .evl-destination-mirror:nth-child(2) {
+    --evl-mirror-mask: polygon(59% 0, 100% 0, 100% 100%, 41% 100%);
+}
+
+.evl-destination-arrival {
+    position: absolute;
+    inset: auto auto .85rem .85rem;
+    display: inline-flex;
+    max-width: calc(100% - 1.7rem);
+    align-items: center;
+    gap: .55rem;
+    padding: .5rem .76rem;
+    border: 1px solid rgb(187 232 248 / 74%);
+    border-radius: .55rem;
+    background: #102b44;
+    color: #fff;
+    box-shadow: 0 .25rem 1rem rgb(9 29 48 / 25%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.evl-destination-name {
+    font: 730 clamp(.88rem, 1.5vw, 1.12rem)/1.2 var(--evl-font);
+}
+
+.evl-destination-arrival i {
+    color: var(--evl-aqua);
+    font-size: .86rem;
+    transform: rotate(-17deg);
+}
+
+.evl-destination-arrived .evl-destination-arrival { opacity: 1; }
+
+.evl-design .evl-artwork-preview {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    cursor: pointer;
+}
+
+.evl-design .evl-artwork-preview:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -.35rem;
+    box-shadow: inset 0 0 0 .45rem #117195;
+}
+
+.evl-design .elementor .evl-sector-heading::after { display: none; }
+
+.evl-sector-route {
+    position: relative;
+    width: clamp(8rem, 26vw, 11rem);
+    height: 2.45rem;
+    margin: .82rem auto 0;
+}
+
+.evl-sector-track {
+    position: absolute;
+    inset: 50% 3.25rem auto .5rem;
+    border-block-start: 1px dashed #85b3c9;
+    transform: rotate(9deg);
+    transform-origin: right center;
+}
+
+.evl-sector-track i {
+    position: absolute;
+    inset: 0 auto auto 100%;
+    color: #155e81;
+    font-size: .99rem;
+    transform: translate(-50%, -68%) rotate(-9deg);
+}
+
+.evl-sector-work {
+    position: absolute;
+    inset: 0 0 auto auto;
+    display: grid;
+    width: 2.45rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid #aacfdc;
+    border-radius: .7rem;
+    background: #dfeff7;
+    color: #155e81;
+    font-size: .98rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .evl-sector-heading.evl-motion-seen + .evl-sector-route .evl-sector-track i {
+        animation: evl-sector-land .78s var(--evl-motion-ease, ease-out) backwards;
+    }
+
+    .evl-sector-heading.evl-motion-seen + .evl-sector-route .evl-sector-work {
+        animation: evl-sector-work-arrive .3s ease-out .78s backwards;
+    }
+
+    @keyframes evl-sector-land {
+        from { left: 0; transform: translate(-50%, -105%); }
+        to { left: 100%; transform: translate(-50%, -68%) rotate(-9deg); }
+    }
+
+    @keyframes evl-sector-work-arrive {
+        from { opacity: 0; transform: translateY(.18rem) scale(.93); }
+        to { opacity: 1; transform: none; }
+    }
+}
+
+/* Frame each worksite like a viewfinder while leaving the text and Contact below. */
+.evl-design.home .elementor [data-id="99782dd"] .elementor-flip-box .elementor-flip-box__back .elementor-flip-box__layer__title {
+    font-size: clamp(1.16rem, 2.25vw, 1.4rem);
+    line-height: 1.24;
+}
+
+.evl-design.home .elementor [data-id="99782dd"] .elementor-flip-box .elementor-flip-box__back .elementor-flip-box__layer__description {
+    max-width: 46ch;
+    font-size: .94rem;
+    line-height: 1.62;
+}
+
+.evl-sector-media { isolation: isolate; }
+
+.evl-sector-media::before,
+.evl-sector-media::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.evl-sector-media::before {
+    inset: 0;
+    background: linear-gradient(113deg, transparent 31%, rgb(226 248 251 / 42%) 49%, transparent 68%);
+}
+
+.evl-sector-media::after {
+    --evl-sector-corner: linear-gradient(#e0f9ff, #e0f9ff);
+    inset: .82rem;
+    background:
+        var(--evl-sector-corner) left top / 1rem 2px,
+        var(--evl-sector-corner) left top / 2px 1rem,
+        var(--evl-sector-corner) right top / 1rem 2px,
+        var(--evl-sector-corner) right top / 2px 1rem,
+        var(--evl-sector-corner) left bottom / 1rem 2px,
+        var(--evl-sector-corner) left bottom / 2px 1rem,
+        var(--evl-sector-corner) right bottom / 1rem 2px,
+        var(--evl-sector-corner) right bottom / 2px 1rem;
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 1px 3px #10263a);
+}
+
+.evl-sector-marker {
+    position: absolute;
+    z-index: 1;
+    inset: auto auto 1.22rem 1.25rem;
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border: 1px solid #95d5ea;
+    border-radius: .6rem;
+    background: #102b44;
+    color: #b7eff9;
+    font-size: 1.05rem;
+    box-shadow: 0 .25rem .75rem rgb(11 31 50 / 38%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.evl-sector-focused::after,
+.evl-sector-focused .evl-sector-marker { opacity: 1; }
+
+@media (min-width: 36.01rem) and (max-width: 64rem) {
+    .evl-design.home .elementor-2475 :is([data-id="cc1b98e"], [data-id="99782dd"]) > .e-con-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .evl-destination-photo {
+        transition: transform .88s var(--evl-motion-ease);
+    }
+
+    .evl-destination-arrived .evl-destination-photo { transform: scale(1.055); }
+    .evl-design [data-evl-motion="destination"] .evl-destination-arrived .elementor-flip-box__front {
+        animation: none;
+    }
+    .evl-destination-arrived .evl-destination-mirror {
+        animation: evl-mirror-arrival .78s cubic-bezier(.25, .6, .35, 1) var(--evl-mirror-delay, 0s) both;
+    }
+    .evl-destination-arrived .evl-destination-arrival {
+        animation: evl-arrival-mark .42s var(--evl-motion-ease) .37s both;
+    }
+
+    .evl-sector-photo { transition: transform .75s var(--evl-motion-ease); }
+    .evl-sector-focused .evl-sector-photo { transform: scale(1.065); }
+    .evl-sector-focused::before { animation: evl-worksite-scan .72s ease-out both; }
+    .evl-sector-focused::after { animation: evl-worksite-frame .46s var(--evl-motion-ease) .09s both; }
+    .evl-sector-focused .evl-sector-marker { animation: evl-arrival-mark .42s var(--evl-motion-ease) .22s both; }
+
+    .evl-design .evl-hero-actions .evl-explore-destinations {
+        transition: background-color .18s ease, border-color .18s ease;
+    }
+
+    .evl-design .evl-explore-destinations i {
+        transition: transform .24s var(--evl-motion-ease);
+    }
+
+    .evl-design .evl-explore-destinations:is(:hover, :focus-visible) i {
+        transform: translate(.15rem, -.14rem) rotate(-23deg);
+    }
+
+    .evl-design #europe-destinations.evl-motion-seen + .evl-destination-route::before,
+    .evl-design #europe-destinations.evl-motion-seen + .evl-destination-route::after {
+        animation: evl-accent-line .65s var(--evl-motion-ease) backwards;
+    }
+
+    .evl-design #europe-destinations.evl-motion-seen + .evl-destination-route i {
+        animation: evl-journey-mark .68s var(--evl-motion-ease) both;
+    }
+
+    @supports (offset-path: ellipse(50% 50% at 50% 50%)) {
+        .evl-motion-seen > .evl-hero-flight .evl-flight-plane {
+            animation: evl-plane-flight 1.65s cubic-bezier(.24, .6, .35, 1) .14s backwards;
+        }
+    }
+
+    @keyframes evl-mirror-arrival {
+        0% { opacity: 0; transform: rotate3d(var(--evl-mirror-axis), var(--evl-mirror-in)); }
+        30% { opacity: .92; transform: rotate3d(var(--evl-mirror-axis), 0deg); }
+        48% { opacity: .78; }
+        100% { opacity: 0; transform: rotate3d(var(--evl-mirror-axis), var(--evl-mirror-out)); }
+    }
+
+    @keyframes evl-arrival-mark {
+        from { opacity: 0; transform: translate(-.5rem, .45rem); }
+        to { opacity: 1; transform: none; }
+    }
+
+    @keyframes evl-worksite-scan {
+        0% { opacity: 0; transform: translateX(-82%); }
+        32% { opacity: .68; }
+        100% { opacity: 0; transform: translateX(82%); }
+    }
+
+    @keyframes evl-worksite-frame {
+        from { opacity: 0; transform: scale(1.08); }
+        to { opacity: 1; transform: none; }
+    }
+
+    @keyframes evl-plane-flight {
+        from { offset-distance: 54%; }
+        to { offset-distance: 91%; }
+    }
+
+    @keyframes evl-journey-mark {
+        from { transform: translateX(-.75rem) rotate(-20deg); }
+        to { transform: translateX(0) rotate(-13deg); }
+    }
+}
