@@ -174,6 +174,12 @@
     content: "";
 }
 
+.evl-destination-media::after {
+    background:
+        linear-gradient(180deg, transparent 47%, rgb(10 28 47 / 35%) 60%, rgb(10 28 47 / 84%) 79%, #0c253f),
+        linear-gradient(135deg, rgb(15 49 75 / 14%), transparent 62%);
+}
+
 .evl-design.home .elementor .evl-card-photo .elementor-flip-box__front {
     width: 100%;
     height: 100%;

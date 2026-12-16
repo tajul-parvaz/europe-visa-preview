@@ -958,12 +958,24 @@
     --min-height: 0;
     --padding-block-start: clamp(3rem, 7vw, 6rem);
     --padding-block-end: clamp(3rem, 7vw, 6rem);
-    --overlay-opacity: .8;
+    --overlay-opacity: 1;
     background-position: center;
     color: #fff;
 }
 .evl-design.evl-country-page [data-elementor-type="wp-page"] > .e-con:first-child::before {
-    background-color: var(--evl-navy);
+    background: linear-gradient(112deg, rgb(12 35 58 / 73%), rgb(12 33 55 / 82%) 54%, rgb(17 54 80 / 71%));
+}
+.evl-design.evl-country-page [data-elementor-type="wp-page"] > [data-id="2240380"] {
+    background-image: url("destinations/germany.webp");
+}
+.evl-design.evl-country-page [data-elementor-type="wp-page"] > [data-id="6032ed1"] {
+    background-image: url("destinations/italy.webp");
+}
+.evl-design.evl-country-page [data-elementor-type="wp-page"] > [data-id="5070b0d"] {
+    background-image: url("destinations/romania.webp");
+}
+.evl-design.evl-country-page [data-elementor-type="wp-page"] > [data-id="efcf454"] {
+    background-image: url("destinations/hungary.webp");
 }
 .evl-design.evl-country-page [data-elementor-type="wp-page"] > .e-con:first-child .elementor-heading-title {
     color: #fff;
@@ -1131,6 +1143,22 @@
     }
 }
 
+/* Keep bright cityscapes and darker evening photos in the same tonal range. */
+.evl-design img[data-evl-destination-photo] {
+    filter: brightness(var(--evl-photo-exposure, 1.02)) saturate(var(--evl-photo-saturation, .92)) contrast(.97);
+}
+
+.evl-design :is([data-evl-destination-photo="czechia"], [data-evl-destination-photo="germany"], [data-evl-destination-photo="hungary"], [data-evl-destination-photo="italy"], [data-evl-destination-photo="romania"]) {
+    --evl-photo-saturation: .83;
+}
+
+.evl-design :is([data-evl-destination-photo="lithuania"], [data-evl-destination-photo="slovakia"]) {
+    --evl-photo-exposure: 1.08;
+}
+
+[data-evl-destination-photo="poland"] { --evl-photo-exposure: 1.14; }
+[data-evl-destination-photo="latvia"] { --evl-photo-exposure: 1.23; }
+
 /* Destination guides */
 .evl-work-guide {
     background: linear-gradient(168deg, #eaf5fa 0, #f8fbfd 26rem, #fff 50rem);
@@ -1199,11 +1227,11 @@
 
 .evl-work-guide figcaption {
     padding: .65rem .95rem;
-    color: var(--evl-body);
+    background: #edf6fa;
+    color: var(--evl-ink);
     font-size: .73rem;
+    font-weight: 730;
 }
-
-.evl-work-guide figcaption { color: var(--evl-ink); font-weight: 730; }
 .evl-work-guide-source a { color: #155979; text-decoration: underline; }
 .evl-work-guide-body { margin-block-start: clamp(1.6rem, 5vw, 4rem); gap: var(--evl-gap); }
 
