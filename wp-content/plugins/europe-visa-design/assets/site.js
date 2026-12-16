@@ -40,7 +40,7 @@
         const oldBar = document.querySelector('.elementor-location-header > .elementor-element-8e0eacf');
         const officeRow = oldBar?.querySelector('[data-id="603f261"] .elementor-icon-box-title');
         const email = oldBar?.querySelector('[data-id="d2ef13c"] .elementor-icon-box-title')?.textContent.trim();
-        const phone = oldBar?.querySelector('[data-id="93b3cbc"] .elementor-icon-box-title')?.textContent.trim();
+        const phone = oldBar?.querySelector('.evl-contact-header-source');
         const office = officeRow?.textContent.trim();
         if (!office || !email || !phone) return null;
 
@@ -75,12 +75,13 @@
         const route = document.createElement('span');
         route.className = 'evl-contact-route';
         route.setAttribute('aria-hidden', 'true');
-        const number = phone.replace(/\s*\(WhatsApp\)\s*$/i, '');
+        const phoneLink = contactLink('phone', 'phone-alt', phone.textContent.trim(), phone.href);
+        phoneLink.setAttribute('data-evl-contact-open', '');
         row.append(
             location,
             route,
             contactLink('email', 'envelope', email, `mailto:${email}`),
-            contactLink('phone', 'phone-alt', number, `tel:${number.replace(/[^\d+]/g, '')}`)
+            phoneLink
         );
         contact.append(row);
         oldBar.parentElement.before(contact);
@@ -90,6 +91,17 @@
 
     function initializePageTools() {
         const contactBar = enhanceContactBar();
+        const contactDialog = document.querySelector('.evl-contact-dialog');
+        if (typeof contactDialog?.showModal === 'function') {
+            document.querySelectorAll('[data-evl-contact-open]').forEach((link) => {
+                link.setAttribute('aria-haspopup', 'dialog');
+                link.addEventListener('click', (event) => {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || contactDialog.open) return;
+                    event.preventDefault();
+                    contactDialog.showModal();
+                });
+            });
+        }
         const pageTop = document.querySelector('.evl-page-top');
         const percentage = pageTop?.querySelector('[data-evl-percentage]');
         const root = document.documentElement;
