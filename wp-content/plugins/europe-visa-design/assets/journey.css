@@ -418,18 +418,6 @@
 
 .evl-destination-grid > .e-con-inner > .e-con { align-self: stretch; }
 
-.evl-destination-grid .evl-photo-credits {
-    width: 100%;
-    max-width: var(--evl-max);
-    margin-inline: auto;
-    color: var(--evl-body);
-    font-size: .79rem;
-}
-
-.evl-photo-credits summary { width: fit-content; cursor: pointer; }
-.evl-photo-credits ul { margin: .45rem 0 0; padding-inline-start: 1.3rem; }
-.evl-photo-credits a { text-decoration: underline; }
-
 @media (min-width: 64.01rem) {
     .evl-destination-grid > .e-con-inner > .e-con:last-child { grid-column: 2; }
 }

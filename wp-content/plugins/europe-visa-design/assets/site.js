@@ -42,9 +42,9 @@
         const oldBar = document.querySelector('.elementor-location-header > .elementor-element-8e0eacf');
         const officeRow = oldBar?.querySelector('[data-id="603f261"] .elementor-icon-box-title');
         const email = oldBar?.querySelector('[data-id="d2ef13c"] .elementor-icon-box-title')?.textContent.trim();
-        const phone = oldBar?.querySelector('.evl-contact-header-source');
+        const phones = oldBar?.querySelector('.evl-contact-header-source');
         const office = officeRow?.textContent.trim();
-        if (!office || !email || !phone) return null;
+        if (!office || !email || !phones) return null;
 
         const contact = document.createElement('nav');
         contact.className = 'evl-contact-bar';
@@ -77,13 +77,20 @@
         const route = document.createElement('span');
         route.className = 'evl-contact-route';
         route.setAttribute('aria-hidden', 'true');
-        const phoneLink = contactLink('phone', 'phone-alt', phone.textContent.trim(), phone.href);
-        phoneLink.setAttribute('data-evl-contact-open', '');
+        const phoneGroup = document.createElement('div');
+        phoneGroup.className = 'evl-contact-phones';
+        const more = document.createElement('a');
+        more.className = 'evl-contact-more';
+        more.href = document.querySelector('.evl-whatsapp-launcher').href;
+        more.setAttribute('data-evl-contact-open', '');
+        more.setAttribute('aria-label', 'More contact numbers');
+        more.append(artworkIcon('chevron-down'));
+        phoneGroup.append(phones, more);
         row.append(
             location,
             route,
             contactLink('email', 'envelope', email, `mailto:${email}`),
-            phoneLink
+            phoneGroup
         );
         contact.append(row);
         oldBar.parentElement.before(contact);
@@ -634,12 +641,11 @@
             return;
         }
 
-        const isPhone = row.querySelector('.fa-phone-alt');
         const isEmail = row.querySelector('.fa-envelope');
 
-        if (!row.querySelector('a') && (isPhone || isEmail)) {
+        if (!row.querySelector('a') && isEmail) {
             const link = document.createElement('a');
-            link.href = isPhone ? `tel:${value.replace(/[^\d+]/g, '')}` : `mailto:${value}`;
+            link.href = `mailto:${value}`;
             link.append(...row.childNodes);
             row.append(link);
         }
@@ -647,7 +653,6 @@
         const label = document.createElement('span');
         label.className = 'evl-visit-label';
         label.textContent = 'Office';
-        if (isPhone) label.textContent = 'Phone';
         if (isEmail) label.textContent = 'Email';
         const details = document.createElement('span');
         details.className = 'evl-visit-value';
@@ -666,7 +671,7 @@
     mapLink.href = mapUrl.href;
     mapLink.target = '_blank';
     mapLink.rel = 'noopener noreferrer';
-    mapLink.textContent = 'Directions';
+    mapLink.textContent = 'Bonn directions';
     mapLink.setAttribute('aria-label', 'Open Bonn directions in Google Maps (opens in a new tab)');
 
     const mapWidget = frame.closest('.elementor-widget-google_maps');
@@ -677,12 +682,6 @@
 
     const mapPreview = document.createElement('div');
     mapPreview.className = 'evl-visit-map-preview';
-    const marker = document.createElement('span');
-    marker.className = 'evl-visit-preview-marker';
-    marker.setAttribute('aria-hidden', 'true');
-    const markerIcon = document.createElement('i');
-    markerIcon.className = 'fas fa-map-marker-alt';
-    marker.append(markerIcon);
     const officeList = document.createElement('div');
     officeList.className = 'evl-visit-offices';
     offices.forEach((address, name) => {
@@ -695,7 +694,10 @@
         office.append(label, details);
         officeList.append(office);
     });
-    mapPreview.append(marker, officeList);
+    const flight = artworkIcon('plane');
+    flight.classList.add('evl-visit-flight');
+    officeList.firstElementChild.append(flight);
+    mapPreview.append(officeList);
 
     const mapToggle = document.createElement('button');
     mapToggle.type = 'button';
