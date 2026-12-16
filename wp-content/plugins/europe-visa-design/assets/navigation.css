@@ -214,6 +214,13 @@
     margin-block: .6rem;
 }
 
+.evl-design .elementor-location-footer .evl-footer-contact > summary {
+    display: list-item;
+    width: fit-content;
+    line-height: 2rem;
+    cursor: pointer;
+}
+
 .evl-design .evl-footer-contact-numbers { gap: .15rem; margin-block-start: .25rem; }
 
 .evl-design .evl-footer-contact-numbers .evl-contact-number {

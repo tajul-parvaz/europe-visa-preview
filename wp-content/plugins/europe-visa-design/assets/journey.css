@@ -419,5 +419,5 @@
 .evl-destination-grid > .e-con-inner > .e-con { align-self: stretch; }
 
 @media (min-width: 64.01rem) {
-    .evl-destination-grid > .e-con-inner > .e-con:last-child { grid-column: 2; }
+    .evl-destination-grid > .e-con-inner > .e-con:nth-child(3n + 1):last-child { grid-column: 2; }
 }
