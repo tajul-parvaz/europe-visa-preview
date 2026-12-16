@@ -25,7 +25,9 @@
         const title = card.querySelector('.elementor-flip-box__back .elementor-flip-box__layer__title');
         if (link && title) {
             card.removeAttribute('tabindex');
-            link.setAttribute('aria-label', `${link.textContent.trim()} — ${title.textContent.trim()}`);
+            if (!link.hasAttribute('aria-label')) {
+                link.setAttribute('aria-label', `${link.textContent.trim()} — ${title.textContent.trim()}`);
+            }
         }
     });
 
@@ -334,6 +336,10 @@
             poland: 'vertical-reverse',
             hungary: 'diagonal',
             czech: 'diagonal-reverse',
+            slovakia: 'diagonal',
+            lithunia: 'vertical',
+            latvia: 'reverse',
+            estonia: 'diagonal-reverse',
         };
         destinations.querySelectorAll('.elementor-flip-box').forEach((card, index) => {
             const country = card.querySelector('.elementor-flip-box__front .elementor-flip-box__layer__title')?.textContent.trim();
@@ -343,7 +349,7 @@
             const destination = new URL(details.href).pathname.split('/').filter(Boolean).pop();
             installPhotoCard(card, {
                 title: destination === 'czech' ? 'Czechia' : country,
-                teaser: 'Work permit opportunities',
+                teaser: card.dataset.teaser ?? 'Work permit opportunities',
                 type: 'destination',
                 id: `destination-${index + 1}`,
                 turn: destinationTurns[destination],
@@ -609,11 +615,25 @@
 
     // Keep reading and keyboard order aligned with the visual order.
     map.before(contact);
+    const offices = new Map([
+        ['Bonn headquarters', frame.title.replace(/^HQ-\s*BONN,\s*/i, '')],
+    ]);
     contact.querySelectorAll('.elementor-icon-list-item').forEach((row) => {
         const text = row.querySelector('.elementor-icon-list-text');
         if (!text) return;
 
         const value = text.textContent.trim();
+        if (/\bBonn\b/i.test(value)) {
+            offices.set('Bonn headquarters', value.replace(/^HQ-\s*BONN,\s*/i, ''));
+            row.remove();
+            return;
+        }
+        if (/\bWarszawa\b|\bWarsaw\b/i.test(value)) {
+            offices.set('Warsaw office', value);
+            row.remove();
+            return;
+        }
+
         const isPhone = row.querySelector('.fa-phone-alt');
         const isEmail = row.querySelector('.fa-envelope');
 
@@ -629,8 +649,6 @@
         label.textContent = 'Office';
         if (isPhone) label.textContent = 'Phone';
         if (isEmail) label.textContent = 'Email';
-        if (/\bBonn\b/i.test(value)) label.textContent = 'Bonn headquarters';
-        if (/\bWarszawa\b|\bWarsaw\b/i.test(value)) label.textContent = 'Warsaw office';
         const details = document.createElement('span');
         details.className = 'evl-visit-value';
         details.textContent = value;
@@ -640,20 +658,16 @@
     const mapUrl = new URL(frame.src);
     mapUrl.searchParams.delete('output');
 
-    const mapHeader = document.createElement('div');
-    mapHeader.className = 'evl-visit-map-header';
     const mapTitle = document.createElement('strong');
     mapTitle.className = 'evl-visit-map-title';
-    mapTitle.textContent = 'Bonn HQ';
+    mapTitle.textContent = 'Visit our offices';
     const mapLink = document.createElement('a');
     mapLink.className = 'evl-visit-map-link';
     mapLink.href = mapUrl.href;
     mapLink.target = '_blank';
     mapLink.rel = 'noopener noreferrer';
-    mapLink.textContent = 'Open in Google Maps';
-    mapLink.setAttribute('aria-label', 'Open in Google Maps: Bonn headquarters (opens in a new tab)');
-    mapHeader.append(mapTitle, mapLink);
-    map.prepend(mapHeader);
+    mapLink.textContent = 'Directions';
+    mapLink.setAttribute('aria-label', 'Open Bonn directions in Google Maps (opens in a new tab)');
 
     const mapWidget = frame.closest('.elementor-widget-google_maps');
     const embedUrl = frame.src;
@@ -669,26 +683,35 @@
     const markerIcon = document.createElement('i');
     markerIcon.className = 'fas fa-map-marker-alt';
     marker.append(markerIcon);
-    const location = document.createElement('strong');
-    location.textContent = 'Bonn, Germany';
-    const address = document.createElement('span');
-    address.textContent = frame.title.replace(/^HQ-\s*BONN,\s*/i, '');
-    mapPreview.append(marker, location, address);
-    mapWidget.before(mapPreview);
+    const officeList = document.createElement('div');
+    officeList.className = 'evl-visit-offices';
+    offices.forEach((address, name) => {
+        const office = document.createElement('div');
+        office.className = 'evl-visit-office';
+        const label = document.createElement('strong');
+        label.textContent = name;
+        const details = document.createElement('span');
+        details.textContent = address;
+        office.append(label, details);
+        officeList.append(office);
+    });
+    mapPreview.append(marker, officeList);
 
     const mapToggle = document.createElement('button');
     mapToggle.type = 'button';
     mapToggle.className = 'evl-visit-map-toggle';
-    mapToggle.textContent = 'Show interactive map';
+    mapToggle.textContent = 'Show map';
     mapToggle.setAttribute('aria-expanded', 'false');
     mapToggle.setAttribute('aria-controls', mapWidget.id);
     mapToggle.addEventListener('click', () => {
         const opening = mapWidget.hidden;
         if (opening && !frame.hasAttribute('src')) frame.src = embedUrl;
         mapWidget.hidden = !opening;
-        mapPreview.hidden = opening;
         mapToggle.setAttribute('aria-expanded', String(opening));
-        mapToggle.textContent = opening ? 'Hide interactive map' : 'Show interactive map';
+        mapToggle.textContent = opening ? 'Hide map' : 'Show map';
     });
-    map.append(mapToggle);
+    const mapActions = document.createElement('div');
+    mapActions.className = 'evl-visit-map-actions';
+    mapActions.append(mapLink, mapToggle);
+    map.prepend(mapTitle, mapPreview, mapActions);
 })();

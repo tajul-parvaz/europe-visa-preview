@@ -216,6 +216,55 @@
     text-decoration: underline;
 }
 
+/* Homepage numbers share one line of controls per country. */
+.evl-design.home [data-id="3a829b3"] .evl-contact-directory {
+    gap: 0;
+    margin-block-end: .5rem;
+}
+
+.evl-design.home [data-id="3a829b3"] .evl-contact-directory li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "country actions" "number actions";
+    align-content: center;
+    column-gap: .42rem;
+    padding: .18rem 0;
+    border: 0;
+    border-block-end: 1px solid #e1ecf3;
+    border-radius: 0;
+    background: transparent;
+}
+
+.evl-design.home [data-id="3a829b3"] .evl-contact-country {
+    grid-area: country;
+    align-self: end;
+}
+
+.evl-design.home [data-id="3a829b3"] .evl-contact-number {
+    grid-area: number;
+    font-size: clamp(.82rem, 2.85vw, .98rem);
+    overflow-wrap: anywhere;
+}
+
+.evl-design.home [data-id="3a829b3"] .evl-contact-actions {
+    grid-area: actions;
+    flex-wrap: nowrap;
+    align-self: center;
+    gap: .3rem;
+    margin: 0;
+}
+
+.evl-design.home [data-id="3a829b3"] .evl-contact-actions a {
+    justify-content: center;
+    min-width: 2.75rem;
+    padding-inline: .42rem;
+    font-size: .73rem;
+}
+
+.evl-design.home [data-id="3a829b3"] .evl-contact-actions a[href^="https://wa.me/"] {
+    min-width: 4.65rem;
+}
+
 .evl-design:has(.evl-page-top:not([hidden])) button.scroll-top { display: none; }
 
 .evl-design .evl-page-top:not([hidden]) {

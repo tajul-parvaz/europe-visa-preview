@@ -207,6 +207,7 @@
     border-block-start: 2px solid #65bdd9;
     background: linear-gradient(145deg, #fff 54%, #eff8fc);
     visibility: hidden;
+    opacity: 0;
 }
 
 .evl-design.home .elementor .evl-photo-card .evl-card-details .elementor-flip-box__layer__overlay {
@@ -239,15 +240,15 @@
 .evl-card-toggle i { color: #b7eefb; }
 
 .evl-photo-card [inert] { pointer-events: none; }
-.evl-card-open .evl-card-cover { visibility: hidden; }
-.evl-card-open .evl-card-details { visibility: visible; }
+.evl-card-open .evl-card-cover { visibility: hidden; opacity: 0; }
+.evl-card-open .evl-card-details { visibility: visible; opacity: 1; }
 
 @media (prefers-reduced-motion: no-preference) {
     .evl-photo-card :is(.evl-card-cover, .evl-card-details) {
         -webkit-backface-visibility: hidden;
         backface-visibility: hidden;
         /* Swap visibility at the midpoint so nested content never shows in reverse. */
-        transition: transform .56s ease-in-out, visibility 0s .28s;
+        transition: transform .56s ease-in-out, visibility 0s .28s, opacity 0s .28s;
     }
 
     .evl-photo-card .evl-card-cover { transform: rotate3d(var(--evl-card-axis), 0deg); }
@@ -363,4 +364,72 @@
         from { transform: translateX(-.75rem) rotate(-20deg); }
         to { transform: translateX(0) rotate(-13deg); }
     }
+}
+
+/* Load optimized originals instead of the cropped thumbnail backgrounds. */
+.evl-design .elementor-2475 [data-id="7fd53a0"] .elementor-flip-box__front {
+    background-image: url("work-sectors/construction.webp") !important;
+}
+
+.evl-design .elementor-2475 [data-id="8431933"] .elementor-flip-box__front {
+    background-image: url("work-sectors/logistics.webp") !important;
+}
+
+.evl-design .elementor-2475 [data-id="dc3abed"] .elementor-flip-box__front {
+    background-image: url("work-sectors/welding.webp") !important;
+}
+
+.evl-design .elementor-2475 [data-id="0024ea7"] .elementor-flip-box__front {
+    background-image: url("work-sectors/it.webp") !important;
+}
+
+.evl-design .elementor-2475 [data-id="9439879"] .elementor-flip-box__front {
+    background-image: url("work-sectors/cleaning.webp") !important;
+}
+
+.evl-design .elementor-2475 [data-id="bd47633"] .elementor-flip-box__front {
+    background-image: url("work-sectors/care.webp") !important;
+}
+
+.evl-design .elementor-2475 [data-id="ae4a290"] .elementor-flip-box__front {
+    background-image: url("work-sectors/hospitality.webp") !important;
+}
+
+.evl-design .elementor-2475 [data-id="0a3fbb3"] .elementor-flip-box__front {
+    background-image: url("work-sectors/agriculture.webp") !important;
+}
+
+.evl-design .elementor .evl-destination-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+}
+
+.evl-design .elementor-2475 .evl-destination-grid { flex-direction: column; }
+
+.evl-destination-grid > .e-con-inner {
+    width: 100%;
+    margin-inline: auto;
+}
+
+.evl-destination-grid > .e-con-inner > .e-con { align-self: stretch; }
+
+.evl-destination-grid .evl-photo-credits {
+    width: 100%;
+    max-width: var(--evl-max);
+    margin-inline: auto;
+    color: var(--evl-body);
+    font-size: .79rem;
+}
+
+.evl-photo-credits summary { width: fit-content; cursor: pointer; }
+.evl-photo-credits ul { margin: .45rem 0 0; padding-inline-start: 1.3rem; }
+.evl-photo-credits a { text-decoration: underline; }
+
+@media (min-width: 64.01rem) {
+    .evl-destination-grid > .e-con-inner > .e-con:last-child { grid-column: 2; }
 }

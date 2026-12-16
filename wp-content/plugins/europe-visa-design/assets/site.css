@@ -639,17 +639,17 @@
 
 /* Homepage contact card and Bonn map */
 .evl-design.home .elementor-2475 [data-id="7d7d0d5"] {
-    --padding-block-start: var(--evl-section);
-    --padding-block-end: var(--evl-section);
+    --padding-block-start: clamp(1.65rem, 3.4vw, 3rem);
+    --padding-block-end: clamp(1.65rem, 3.4vw, 3rem);
     background: radial-gradient(ellipse at 87% 5%, #e0f1f8, transparent 70%), #f5f8fb;
 }
 
 .evl-design [data-id="7d7d0d5"] > .e-con-inner {
     display: grid;
-    grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
     grid-template-areas: "contact map";
-    align-items: stretch;
-    gap: clamp(.85rem, 2.5vw, 1.75rem);
+    align-items: start;
+    gap: clamp(.65rem, 1.6vw, 1.15rem);
 }
 
 .evl-design.home .elementor-2475 [data-id="7d7d0d5"] > .e-con-inner > .e-con {
@@ -661,15 +661,15 @@
 
 .evl-design.home .elementor-2475 [data-id="3a829b3"] {
     grid-area: contact;
-    gap: clamp(1rem, 2.4vw, 1.65rem);
-    padding: clamp(1.05rem, 3vw, 2.05rem);
+    gap: .65rem;
+    padding: clamp(.72rem, 2vw, 1.22rem);
     border: 1px solid var(--evl-line);
     background: #fff;
 }
 
 .evl-design.home .elementor-2475 [data-id="3a829b3"] h2.elementor-heading-title {
     color: var(--evl-ink);
-    font-size: clamp(1.75rem, 3.2vw, 2.9rem);
+    font-size: clamp(1.55rem, 2.7vw, 2.32rem);
     font-weight: 750;
     text-align: start;
 }
@@ -679,7 +679,7 @@
     display: block;
     width: 2.25rem;
     height: .2rem;
-    margin-block-start: .7rem;
+    margin-block-start: .4rem;
     border-radius: 2rem;
     background: #2189ac;
     transform-origin: left center;
@@ -754,20 +754,17 @@
     grid-area: map;
     display: flex;
     flex-direction: column;
-    gap: .78rem;
-    padding: clamp(.65rem, 1.45vw, 1rem);
+    gap: .62rem;
+    padding: clamp(.72rem, 2vw, 1.22rem);
     border: 1px solid #234761;
     background: var(--evl-navy);
 }
 
-.evl-visit-map-header {
+.evl-visit-map-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    column-gap: .85rem;
-    row-gap: .35rem;
-    color: #f0f8ff;
+    gap: .42rem;
 }
 
 .evl-visit-map-title {
@@ -775,6 +772,7 @@
     align-items: center;
     gap: .62rem;
     padding-inline-start: .23rem;
+    color: #f0f8ff;
     font-size: .97rem;
     font-weight: 730;
     letter-spacing: -.01em;
@@ -814,14 +812,11 @@
 }
 
 .evl-visit-map-preview {
-    display: flex;
-    flex: 1;
-    min-height: clamp(13.5rem, 24vw, 21rem);
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: .55rem;
-    padding: 1.15rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: .75rem;
+    padding: .7rem;
     border: 1px solid #345b77;
     border-radius: .76rem;
     background:
@@ -829,15 +824,13 @@
         repeating-radial-gradient(circle at 50% 41%, transparent 0 2.4rem, rgb(142 201 227 / 14%) 2.45rem 2.5rem),
         linear-gradient(150deg, #173651, #204762);
     color: #e4f2fb;
-    text-align: center;
 }
 
 .evl-visit-preview-marker {
     display: grid;
     place-items: center;
-    width: 3.65rem;
-    height: 3.65rem;
-    margin-block-end: .38rem;
+    width: 2rem;
+    height: 2rem;
     border: 1px solid #79c7e1;
     border-radius: 50%;
     background: var(--evl-aqua);
@@ -846,20 +839,35 @@
 }
 
 .evl-visit-preview-marker i {
-    font-size: 1.45rem;
+    font-size: .99rem;
 }
 
-.evl-visit-map-preview strong {
+.evl-visit-offices {
+    display: grid;
+    min-width: 0;
+    gap: .55rem;
+}
+
+.evl-visit-office + .evl-visit-office {
+    border-block-start: 1px solid rgb(158 212 235 / 22%);
+    padding-block-start: .55rem;
+}
+
+.evl-visit-office strong,
+.evl-visit-office span { display: block; }
+
+.evl-visit-office strong {
     color: #fff;
-    font-size: clamp(1.3rem, 2.6vw, 2.05rem);
+    font-size: .92rem;
     line-height: 1.15;
-    font-weight: 750;
-    letter-spacing: -.035em;
+    font-weight: 730;
 }
 
-.evl-visit-map-preview > span:not(.evl-visit-preview-marker) {
-    font-size: clamp(.82rem, 1.3vw, .95rem);
-    line-height: 1.45;
+.evl-visit-office span {
+    margin-block-start: .18rem;
+    font-size: .82rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
 }
 
 .evl-design .evl-visit-map-toggle {
@@ -898,7 +906,7 @@
     flex: 1;
     align-self: stretch;
     height: auto;
-    min-height: clamp(13.5rem, 24vw, 21rem);
+    min-height: clamp(13rem, 28vw, 17rem);
     border-radius: 0;
 }
 
@@ -1111,4 +1119,101 @@
     .evl-design .elementor .elementor-button {
         transition: none;
     }
+}
+
+/* Destination guides */
+.evl-work-guide {
+    background: linear-gradient(168deg, #eaf5fa 0, #f8fbfd 26rem, #fff 50rem);
+    padding: var(--evl-section) var(--evl-gutter);
+}
+
+.evl-work-guide-hero,
+.evl-work-guide-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: clamp(1.3rem, 4vw, 3.75rem);
+    max-width: var(--evl-max);
+    margin-inline: auto;
+}
+
+.evl-work-guide-hero { align-items: center; }
+.evl-work-guide-intro > * { margin: 0; }
+.evl-work-guide .evl-work-guide-back {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    color: #155979;
+    font-weight: 650;
+    font-size: .87rem;
+}
+
+.evl-work-guide-intro h1 {
+    margin-block: .6rem .9rem;
+    color: var(--evl-ink);
+    text-wrap: balance;
+}
+
+.evl-work-guide-intro p { max-width: 40ch; font-size: clamp(1rem, 2.1vw, 1.18rem); }
+
+.evl-work-guide .evl-work-guide-contact {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    margin-block-start: 1.5rem;
+    padding: .65rem 1rem;
+    border-radius: .65rem;
+    background: #0e334e;
+    color: #fff;
+    font-weight: 680;
+    font-size: .9rem;
+}
+
+.evl-work-guide .evl-work-guide-contact:hover { background: #166381; color: #fff; }
+
+.evl-work-guide figure {
+    overflow: hidden;
+    margin: 0;
+    border: 1px solid var(--evl-line);
+    border-radius: var(--evl-radius);
+    background-color: #fff;
+    box-shadow: var(--evl-shadow);
+}
+
+.evl-work-guide figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.58;
+    object-fit: cover;
+}
+
+.evl-work-guide figcaption {
+    padding: .65rem .95rem;
+    color: var(--evl-body);
+    font-size: .73rem;
+}
+
+.evl-work-guide figcaption span { display: block; color: var(--evl-ink); font-weight: 730; }
+.evl-work-guide :is(figcaption, .evl-work-guide-source) a { color: #155979; text-decoration: underline; }
+.evl-work-guide-body { margin-block-start: clamp(1.6rem, 5vw, 4rem); gap: var(--evl-gap); }
+
+.evl-work-guide-body section {
+    padding: clamp(1.1rem, 3.2vw, 2.25rem);
+    border: 1px solid var(--evl-line);
+    border-radius: var(--evl-radius);
+    background-color: #f5fafc;
+}
+
+.evl-work-guide-body section > h2 {
+    margin: 0 0 .65rem;
+    color: var(--evl-ink);
+    font-size: clamp(1.22rem, 2.6vw, 1.85rem);
+}
+
+.evl-work-guide-body section > p:last-child { margin-bottom: 0; }
+.evl-work-guide-source { padding-block-start: .7rem; border-block-start: 1px solid var(--evl-line); font-size: .87rem; }
+
+@media (max-width: 47.99rem) {
+    .evl-work-guide-hero,
+    .evl-work-guide-body { grid-template-columns: minmax(0, 1fr); }
 }
