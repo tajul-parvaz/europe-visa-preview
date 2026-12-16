@@ -117,182 +117,144 @@
     background: radial-gradient(ellipse at 50% 100%, #ecf7fb, transparent 80%), #f8fbfd;
 }
 
-.evl-design.home .elementor-2475 :is([data-id="cc1b98e"], [data-id="99782dd"]) {
-    --evl-card-photo-ratio: 4 / 3;
-}
-
 .evl-design.home .elementor-2475 [data-id="cc1b98e"] {
     background: linear-gradient(#f2f9fc, #f8fbfd 71%, #fff);
 }
 
-.evl-design.home .elementor :is([data-id="cc1b98e"], [data-id="99782dd"]) .elementor-flip-box .elementor-flip-box__front {
-    aspect-ratio: var(--evl-card-photo-ratio);
-}
-
-.evl-destination-media,
-.evl-sector-media {
+/* Both faces contribute to the grid height so every card fits its full text. */
+.evl-design.home .elementor .elementor-flip-box.evl-photo-card {
     position: relative;
-    flex: 0 0 auto;
-    aspect-ratio: var(--evl-card-photo-ratio);
-    overflow: hidden;
-    border-radius: calc(var(--evl-radius) - 1px) calc(var(--evl-radius) - 1px) 0 0;
-    background: #16344e;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    overflow: clip;
+    background: #e8f3f9;
+    perspective: 66rem;
 }
 
-/* The reflected panels open onto the original photograph. */
-.evl-destination-photo,
-.evl-sector-photo,
-.evl-destination-mirrors,
-.evl-destination-mirror,
-.evl-destination-mirror::before,
-.evl-destination-mirror::after {
+.evl-photo-card {
+    --evl-card-axis: 0, 1, 0;
+    --evl-card-turn: 180deg;
+}
+
+.evl-photo-card[data-turn^="vertical"] { --evl-card-axis: 1, 0, 0; }
+.evl-photo-card[data-turn^="diagonal"] { --evl-card-axis: .24, 1, 0; }
+.evl-photo-card[data-turn$="reverse"] { --evl-card-turn: -180deg; }
+
+.evl-card-cover,
+.evl-card-details {
+    position: relative;
+    grid-area: 1 / 1;
+    min-width: 0;
+    border-radius: inherit;
+}
+
+.evl-card-cover {
+    isolation: isolate;
+    display: grid;
+    min-height: clamp(18rem, 27vw, 23rem);
+    align-items: end;
+    overflow: hidden;
+    background: #173c58;
+    color: #fff;
+    cursor: pointer;
+    touch-action: pan-y pinch-zoom;
+}
+
+.evl-card-photo,
+.evl-card-cover::after {
     position: absolute;
     inset: 0;
+    pointer-events: none;
 }
 
-.evl-design.home .elementor :is([data-id="cc1b98e"], [data-id="99782dd"]) :is(.evl-destination-photo, .evl-sector-photo) .elementor-flip-box__front {
+.evl-card-cover::after {
+    z-index: 0;
+    background: linear-gradient(180deg, rgb(9 26 44 / 30%), transparent 36%, rgb(10 26 43 / 94%) 100%);
+    content: "";
+}
+
+.evl-design.home .elementor .evl-card-photo .elementor-flip-box__front {
     width: 100%;
     height: 100%;
     aspect-ratio: auto;
     border-radius: 0;
 }
 
-.evl-destination-mirrors {
-    perspective: 44rem;
-    pointer-events: none;
+.evl-card-cover-copy {
+    position: relative;
+    z-index: 1;
+    padding: clamp(1.05rem, 3vw, 1.65rem);
 }
 
-.evl-destination-mirror {
-    --evl-mirror-axis: 0, 1, 0;
-    --evl-mirror-mask: inset(0 50% 0 0);
-    --evl-mirror-hinge: left center;
-    --evl-mirror-in: -52deg;
-    --evl-mirror-out: 78deg;
-    opacity: 0;
-    clip-path: var(--evl-mirror-mask);
-    transform-origin: var(--evl-mirror-hinge);
-}
-
-.evl-destination-mirror:nth-child(2) {
-    --evl-mirror-mask: inset(0 0 0 50%);
-    --evl-mirror-hinge: right center;
-    --evl-mirror-in: 52deg;
-    --evl-mirror-out: -78deg;
-    --evl-mirror-delay: .07s;
-}
-
-.evl-destination-mirror::before {
-    content: "";
-    background: var(--evl-destination-image) var(--evl-destination-image-position, center) / cover no-repeat;
-    transform: scaleX(-1);
-}
-
-.evl-destination-mirror::after {
-    content: "";
-    background: linear-gradient(110deg, transparent 10%, rgb(167 228 246 / 28%) 50%, transparent 90%);
-}
-
-.evl-destination-media[data-arrival$="-reverse"] .evl-destination-mirror:first-child {
-    --evl-mirror-delay: .07s;
-}
-.evl-destination-media[data-arrival$="-reverse"] .evl-destination-mirror:nth-child(2) {
-    --evl-mirror-delay: 0s;
-}
-
-.evl-destination-media[data-arrival^="shutter"] .evl-destination-mirror {
-    --evl-mirror-axis: 1, 0, 0;
-    --evl-mirror-mask: inset(0 0 50% 0);
-    --evl-mirror-hinge: center top;
-    --evl-mirror-in: 52deg;
-    --evl-mirror-out: -78deg;
-}
-.evl-destination-media[data-arrival^="shutter"] .evl-destination-mirror:nth-child(2) {
-    --evl-mirror-mask: inset(50% 0 0 0);
-    --evl-mirror-hinge: center bottom;
-    --evl-mirror-in: -52deg;
-    --evl-mirror-out: 78deg;
-}
-
-.evl-destination-media[data-arrival^="diagonal"] .evl-destination-mirror {
-    --evl-mirror-axis: .24, 1, 0;
-    --evl-mirror-mask: polygon(0 0, 59% 0, 41% 100%, 0 100%);
-}
-.evl-destination-media[data-arrival^="diagonal"] .evl-destination-mirror:nth-child(2) {
-    --evl-mirror-mask: polygon(59% 0, 100% 0, 100% 100%, 41% 100%);
-}
-
-.evl-destination-arrival {
-    position: absolute;
-    inset: auto auto .85rem .85rem;
-    display: inline-flex;
-    max-width: calc(100% - 1.7rem);
-    align-items: center;
-    gap: .55rem;
-    padding: .5rem .76rem;
-    border: 1px solid rgb(187 232 248 / 74%);
-    border-radius: .55rem;
-    background: #102b44;
+.evl-design .evl-card-cover-copy h3 {
+    margin: 0 0 .36rem;
     color: #fff;
-    box-shadow: 0 .25rem 1rem rgb(9 29 48 / 25%);
-    opacity: 0;
-    pointer-events: none;
+    font: 730 clamp(1.4rem, 2.45vw, 2.2rem)/1.1 var(--evl-font);
+    letter-spacing: -.035em;
+    text-wrap: balance;
 }
 
-.evl-destination-name {
-    font: 730 clamp(.88rem, 1.5vw, 1.12rem)/1.2 var(--evl-font);
+.evl-card-cover-copy p {
+    margin: 0;
+    color: #ecf8ff;
+    font-size: .88rem;
+    line-height: 1.4;
 }
 
-.evl-destination-arrival i {
-    color: var(--evl-aqua);
-    font-size: .86rem;
-    transform: rotate(-17deg);
+.evl-card-details {
+    display: flex;
+    border-block-start: 2px solid #65bdd9;
+    background: linear-gradient(145deg, #fff 54%, #eff8fc);
+    visibility: hidden;
 }
 
-.evl-destination-arrived .evl-destination-arrival { opacity: 1; }
+.evl-design.home .elementor .evl-photo-card .evl-card-details .elementor-flip-box__layer__overlay {
+    padding-block-start: 3.65rem;
+}
 
-.evl-design .evl-artwork-preview {
+.evl-design .evl-photo-card .evl-card-toggle {
     position: absolute;
     z-index: 2;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    padding: 0;
-    border: 0;
-    border-radius: inherit;
-    background: transparent;
+    inset: .64rem .64rem auto auto;
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: .45rem;
+    padding: .45rem .72rem;
+    border: 1px solid #b5dce9;
+    border-radius: 1.5rem;
+    background: #102b44;
+    color: #fff;
+    font: 660 .78rem/1.2 var(--evl-font);
     cursor: pointer;
     touch-action: pan-y pinch-zoom;
 }
 
-.evl-artwork-preview .evl-artwork-tap-hint { display: none; }
-
-@media (any-pointer: coarse) {
-    .evl-artwork-preview .evl-artwork-tap-hint {
-        position: absolute;
-        inset: auto .75rem .75rem auto;
-        display: grid;
-        width: 2rem;
-        height: 2rem;
-        place-items: center;
-        border: 1px solid #b1dbeb;
-        border-radius: 50%;
-        background: #102b44;
-        color: #eafbff;
-        font-size: .82rem;
-        pointer-events: none;
-    }
-
-    .evl-artwork-preview[aria-pressed="true"] .evl-artwork-tap-hint {
-        background: #d3f5fd;
-        color: #113b56;
-    }
+.evl-design .evl-photo-card .evl-card-toggle:is(:hover, :focus-visible) {
+    background: #174967;
+    color: #fff;
 }
 
-.evl-design .evl-artwork-preview:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: -.35rem;
-    box-shadow: inset 0 0 0 .45rem #117195;
+.evl-card-toggle i { color: #b7eefb; }
+
+.evl-photo-card [inert] { pointer-events: none; }
+.evl-card-open .evl-card-cover { visibility: hidden; }
+.evl-card-open .evl-card-details { visibility: visible; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .evl-photo-card :is(.evl-card-cover, .evl-card-details) {
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        /* Swap visibility at the midpoint so nested content never shows in reverse. */
+        transition: transform .56s ease-in-out, visibility 0s .28s;
+    }
+
+    .evl-photo-card .evl-card-cover { transform: rotate3d(var(--evl-card-axis), 0deg); }
+    .evl-photo-card .evl-card-details { transform: rotate3d(var(--evl-card-axis), calc(-1 * var(--evl-card-turn))); }
+    .evl-card-open .evl-card-cover { transform: rotate3d(var(--evl-card-axis), var(--evl-card-turn)); }
+    .evl-card-open .evl-card-details { transform: rotate3d(var(--evl-card-axis), 0deg); }
+    .evl-photo-card:has(:focus-visible) :is(.evl-card-cover, .evl-card-details) { transition: none; }
 }
 
 .evl-design .elementor .evl-sector-heading::after { display: none; }
@@ -354,71 +316,6 @@
     }
 }
 
-/* Frame each worksite like a viewfinder while leaving the text and Contact below. */
-.evl-design.home .elementor [data-id="99782dd"] .elementor-flip-box .elementor-flip-box__back .elementor-flip-box__layer__title {
-    font-size: clamp(1.16rem, 2.25vw, 1.4rem);
-    line-height: 1.24;
-}
-
-.evl-design.home .elementor [data-id="99782dd"] .elementor-flip-box .elementor-flip-box__back .elementor-flip-box__layer__description {
-    max-width: 46ch;
-    font-size: .94rem;
-    line-height: 1.62;
-}
-
-.evl-sector-media { isolation: isolate; }
-
-.evl-sector-media::before,
-.evl-sector-media::after {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.evl-sector-media::before {
-    inset: 0;
-    background: linear-gradient(113deg, transparent 31%, rgb(226 248 251 / 42%) 49%, transparent 68%);
-}
-
-.evl-sector-media::after {
-    --evl-sector-corner: linear-gradient(#e0f9ff, #e0f9ff);
-    inset: .82rem;
-    background:
-        var(--evl-sector-corner) left top / 1rem 2px,
-        var(--evl-sector-corner) left top / 2px 1rem,
-        var(--evl-sector-corner) right top / 1rem 2px,
-        var(--evl-sector-corner) right top / 2px 1rem,
-        var(--evl-sector-corner) left bottom / 1rem 2px,
-        var(--evl-sector-corner) left bottom / 2px 1rem,
-        var(--evl-sector-corner) right bottom / 1rem 2px,
-        var(--evl-sector-corner) right bottom / 2px 1rem;
-    background-repeat: no-repeat;
-    filter: drop-shadow(0 1px 3px #10263a);
-}
-
-.evl-sector-marker {
-    position: absolute;
-    z-index: 1;
-    inset: auto auto 1.22rem 1.25rem;
-    display: grid;
-    width: 2.75rem;
-    height: 2.75rem;
-    place-items: center;
-    border: 1px solid #95d5ea;
-    border-radius: .6rem;
-    background: #102b44;
-    color: #b7eff9;
-    font-size: 1.05rem;
-    box-shadow: 0 .25rem .75rem rgb(11 31 50 / 38%);
-    opacity: 0;
-    pointer-events: none;
-}
-
-.evl-sector-focused::after,
-.evl-sector-focused .evl-sector-marker { opacity: 1; }
-
 @media (min-width: 36.01rem) and (max-width: 64rem) {
     .evl-design.home .elementor-2475 :is([data-id="cc1b98e"], [data-id="99782dd"]) > .e-con-inner {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -426,27 +323,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .evl-destination-photo {
-        transition: transform .88s var(--evl-motion-ease);
-    }
-
-    .evl-destination-arrived .evl-destination-photo { transform: scale(1.055); }
-    .evl-design [data-evl-motion="destination"] .evl-destination-arrived .elementor-flip-box__front {
-        animation: none;
-    }
-    .evl-destination-arrived .evl-destination-mirror {
-        animation: evl-mirror-arrival .78s cubic-bezier(.25, .6, .35, 1) var(--evl-mirror-delay, 0s) both;
-    }
-    .evl-destination-arrived .evl-destination-arrival {
-        animation: evl-arrival-mark .42s var(--evl-motion-ease) .37s both;
-    }
-
-    .evl-sector-photo { transition: transform .75s var(--evl-motion-ease); }
-    .evl-sector-focused .evl-sector-photo { transform: scale(1.065); }
-    .evl-sector-focused::before { animation: evl-worksite-scan .72s ease-out both; }
-    .evl-sector-focused::after { animation: evl-worksite-frame .46s var(--evl-motion-ease) .09s both; }
-    .evl-sector-focused .evl-sector-marker { animation: evl-arrival-mark .42s var(--evl-motion-ease) .22s both; }
-
     .evl-design .evl-hero-actions .evl-explore-destinations {
         transition: background-color .18s ease, border-color .18s ease;
     }
@@ -476,29 +352,6 @@
         .evl-motion-seen > .evl-hero-flight .evl-flight-plane {
             animation: evl-plane-flight 1.65s cubic-bezier(.24, .6, .35, 1) .14s backwards;
         }
-    }
-
-    @keyframes evl-mirror-arrival {
-        0% { opacity: 0; transform: rotate3d(var(--evl-mirror-axis), var(--evl-mirror-in)); }
-        30% { opacity: .92; transform: rotate3d(var(--evl-mirror-axis), 0deg); }
-        48% { opacity: .78; }
-        100% { opacity: 0; transform: rotate3d(var(--evl-mirror-axis), var(--evl-mirror-out)); }
-    }
-
-    @keyframes evl-arrival-mark {
-        from { opacity: 0; transform: translate(-.5rem, .45rem); }
-        to { opacity: 1; transform: none; }
-    }
-
-    @keyframes evl-worksite-scan {
-        0% { opacity: 0; transform: translateX(-82%); }
-        32% { opacity: .68; }
-        100% { opacity: 0; transform: translateX(82%); }
-    }
-
-    @keyframes evl-worksite-frame {
-        from { opacity: 0; transform: scale(1.08); }
-        to { opacity: 1; transform: none; }
     }
 
     @keyframes evl-plane-flight {

@@ -187,44 +187,101 @@
     }
 
     const hoverPointer = window.matchMedia('(any-hover: hover)');
-    function addArtworkPreview(media, activeClass, label) {
-        const preview = document.createElement('button');
-        preview.className = 'evl-artwork-preview';
-        preview.type = 'button';
-        preview.setAttribute('aria-label', label);
-        const hint = artworkIcon('hand-pointer');
-        hint.classList.add('evl-artwork-tap-hint');
-        preview.append(hint);
-        let selected = false;
+    function installPhotoCard(card, { title, teaser, type, id, turn = 'horizontal' }) {
+        const front = card.querySelector('.elementor-flip-box__front');
+        const back = card.querySelector('.elementor-flip-box__back');
+        if (!front || !back) return;
+
+        const cover = document.createElement('div');
+        cover.className = `evl-card-cover evl-${type}-media`;
+
+        const photo = document.createElement('div');
+        photo.className = `evl-card-photo evl-${type}-photo`;
+        photo.setAttribute('aria-hidden', 'true');
+        photo.append(front);
+
+        const copy = document.createElement('div');
+        copy.className = 'evl-card-cover-copy';
+        const heading = document.createElement('h3');
+        heading.textContent = title;
+        const summary = document.createElement('p');
+        summary.textContent = teaser;
+        copy.append(heading, summary);
+        cover.append(photo, copy);
+
+        const details = document.createElement('div');
+        details.className = 'evl-card-details';
+        details.id = `evl-card-details-${id}`;
+        details.append(back);
+
+        const toggle = document.createElement('button');
+        toggle.className = 'evl-card-toggle';
+        toggle.type = 'button';
+        toggle.setAttribute('aria-controls', details.id);
+        const icon = artworkIcon('hand-pointer');
+        const label = document.createElement('span');
+        toggle.append(icon, label);
+
+        card.classList.add('evl-photo-card');
+        card.dataset.turn = turn;
+        card.removeAttribute('tabindex');
+        card.append(toggle, cover, details);
+
+        let pinned = false;
         let hovered = false;
 
         function updatePreview() {
-            media.classList.toggle(activeClass, selected || hovered);
-            preview.setAttribute('aria-pressed', String(selected));
+            const open = pinned || hovered;
+            card.classList.toggle('evl-card-open', open);
+            cover.inert = open;
+            details.inert = !open;
+            cover.setAttribute('aria-hidden', String(open));
+            details.setAttribute('aria-hidden', String(!open));
+            toggle.setAttribute('aria-expanded', String(open));
+            label.textContent = pinned ? 'Show photo' : 'More details';
+            toggle.setAttribute('aria-label', `${label.textContent} for ${title}`);
+            icon.classList.toggle('fa-hand-pointer', !pinned);
+            icon.classList.toggle('fa-undo', pinned);
+        }
+
+        function closeDetails() {
+            if (details.contains(document.activeElement)) toggle.focus({ preventScroll: true });
+            pinned = false;
+            hovered = false;
+            updatePreview();
         }
 
         updatePreview();
-        preview.addEventListener('click', () => {
-            selected = !selected;
+        toggle.addEventListener('click', () => {
+            if (pinned) {
+                closeDetails();
+            } else {
+                pinned = true;
+                updatePreview();
+            }
+        });
+        card.addEventListener('click', (event) => {
+            if (pinned || event.target.closest('a, button')) return;
+            pinned = true;
             updatePreview();
         });
-        preview.addEventListener('keydown', (event) => {
-            if (event.key !== 'Escape') return;
-            selected = false;
-            hovered = false;
+        details.addEventListener('focusin', () => {
+            pinned = true;
             updatePreview();
         });
-        media.addEventListener('pointerenter', (event) => {
+        card.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && (pinned || hovered)) closeDetails();
+        });
+        card.addEventListener('pointerenter', (event) => {
             if (!hoverPointer.matches || event.pointerType !== 'mouse') return;
             hovered = true;
             updatePreview();
         });
-        media.addEventListener('pointerleave', (event) => {
+        card.addEventListener('pointerleave', (event) => {
             if (event.pointerType !== 'mouse') return;
             hovered = false;
             updatePreview();
         });
-        media.append(preview);
     }
 
     const destinations = document.querySelector('.home [data-id="cc1b98e"]');
@@ -259,65 +316,39 @@
             actions.append(explore);
         }
 
-        const arrivalEffects = {
-            germany: 'gate',
-            'italy-2': 'gate-reverse',
-            romania: 'shutter',
-            poland: 'shutter-reverse',
+        const destinationTurns = {
+            'italy-2': 'reverse',
+            romania: 'vertical',
+            poland: 'vertical-reverse',
             hungary: 'diagonal',
             czech: 'diagonal-reverse',
         };
-        destinations.querySelectorAll('.elementor-flip-box').forEach((card) => {
-            const front = card.querySelector('.elementor-flip-box__front');
-            const country = front?.querySelector('.elementor-flip-box__layer__title')?.textContent.trim();
+        destinations.querySelectorAll('.elementor-flip-box').forEach((card, index) => {
+            const country = card.querySelector('.elementor-flip-box__front .elementor-flip-box__layer__title')?.textContent.trim();
             const details = card.querySelector('.elementor-flip-box__button[href]');
-            if (!front || !country || !details) return;
+            if (!country || !details) return;
 
-            const media = document.createElement('div');
-            media.className = 'evl-destination-media';
             const destination = new URL(details.href).pathname.split('/').filter(Boolean).pop();
-            media.dataset.arrival = arrivalEffects[destination] ?? 'gate';
-            const artwork = getComputedStyle(front);
-            media.style.setProperty('--evl-destination-image', artwork.backgroundImage);
-            media.style.setProperty('--evl-destination-image-position', artwork.backgroundPosition);
-
-            const photo = document.createElement('div');
-            photo.className = 'evl-destination-photo';
-            photo.setAttribute('aria-hidden', 'true');
-            const mirrors = document.createElement('div');
-            mirrors.className = 'evl-destination-mirrors';
-            mirrors.setAttribute('aria-hidden', 'true');
-            for (let i = 0; i < 2; i++) {
-                const pane = document.createElement('span');
-                pane.className = 'evl-destination-mirror';
-                mirrors.append(pane);
-            }
-
-            const arrival = document.createElement('div');
-            arrival.className = 'evl-destination-arrival';
-            arrival.setAttribute('aria-hidden', 'true');
-            const label = document.createElement('span');
-            label.className = 'evl-destination-name';
-            label.textContent = country;
-            arrival.append(artworkIcon('plane'), label);
-
-            front.before(media);
-            photo.append(front);
-            media.append(photo, mirrors, arrival);
-            addArtworkPreview(media, 'evl-destination-arrived', `Preview arrival in ${country}`);
+            installPhotoCard(card, {
+                title: destination === 'czech' ? 'Czechia' : country,
+                teaser: 'Work permit opportunities',
+                type: 'destination',
+                id: `destination-${index + 1}`,
+                turn: destinationTurns[destination],
+            });
         });
     }
 
-    const sectorIcons = {
-        '7fd53a0': 'building',
-        '8431933': 'truck-loading',
-        cc9fee3: 'industry',
-        dc3abed: 'wrench',
-        '0024ea7': 'laptop-code',
-        '9439879': 'broom',
-        bd47633: 'hand-holding-heart',
-        ae4a290: 'utensils',
-        '0a3fbb3': 'seedling',
+    const sectorTeasers = {
+        '7fd53a0': 'Skilled and general site work',
+        '8431933': 'Loading, unloading and transport',
+        cc9fee3: 'Manufacturing and production',
+        dc3abed: 'Skilled and general welding work',
+        '0024ea7': 'IT projects and services',
+        '9439879': 'Cleaning and support services',
+        bd47633: 'Childcare and elderly care',
+        ae4a290: 'Hospitality and food service',
+        '0a3fbb3': 'Farm work and crop cultivation',
     };
     const sectorHeading = document.querySelector('.home [data-id="ec19c52"] h2');
     if (sectorHeading) {
@@ -336,24 +367,17 @@
     }
 
     document.querySelectorAll('.home [data-id="99782dd"] .elementor-widget-flip-box').forEach((widget) => {
-        const front = widget.querySelector('.elementor-flip-box__front');
-        const sector = front?.querySelector('.elementor-flip-box__layer__title')?.textContent.trim();
-        if (!front || !sector) return;
+        const card = widget.querySelector('.elementor-flip-box');
+        const title = card?.querySelector('.elementor-flip-box__front .elementor-flip-box__layer__title')?.textContent.trim();
+        if (!title) return;
 
-        const media = document.createElement('div');
-        media.className = 'evl-sector-media';
-        const photo = document.createElement('div');
-        photo.className = 'evl-sector-photo';
-        photo.setAttribute('aria-hidden', 'true');
-        const marker = document.createElement('span');
-        marker.className = 'evl-sector-marker';
-        marker.setAttribute('aria-hidden', 'true');
-        marker.append(artworkIcon(sectorIcons[widget.dataset.id] ?? 'briefcase'));
-
-        front.before(media);
-        photo.append(front);
-        media.append(photo, marker);
-        addArtworkPreview(media, 'evl-sector-focused', `Preview ${sector} work sector`);
+        installPhotoCard(card, {
+            title,
+            teaser: sectorTeasers[widget.dataset.id] ?? 'Explore this work sector',
+            type: 'sector',
+            id: `sector-${widget.dataset.id}`,
+            turn: 'vertical',
+        });
     });
     const enquiry = document.querySelector('.home [data-id="101d4e2"]');
     const enquiryTitle = document.querySelector('.home [data-id="267690c"]');

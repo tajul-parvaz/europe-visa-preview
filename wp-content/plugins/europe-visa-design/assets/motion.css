@@ -113,7 +113,7 @@
 
     /* Keep the scroll motion on images, routes and trim. Copy and tap targets stay in place. */
     @supports (translate: 0 1px) {
-        .evl-design [data-evl-scene="photo"] :is(.evl-destination-photo, .evl-destination-mirrors, .evl-sector-photo) {
+        .evl-design [data-evl-scene="photo"] .evl-card-photo {
             inset-block: calc(-1 * var(--evl-scroll-drift));
             translate: 0 calc((2 * var(--evl-scene-progress, .5) - 1) * var(--evl-scroll-drift));
         }
