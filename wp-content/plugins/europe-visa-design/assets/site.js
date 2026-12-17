@@ -608,14 +608,37 @@
     const officeSwitch = document.querySelector('.evl-office-switch');
     if (officeSwitch) {
         const choices = officeSwitch.querySelectorAll('button');
+        let mapOpen = false;
+
+        function updateMap(panel) {
+            const toggle = panel.querySelector('.evl-visit-map-toggle');
+            if (!toggle) return;
+            const frame = panel.querySelector('iframe');
+            if (mapOpen && !frame.hasAttribute('src')) frame.src = frame.dataset.src;
+            frame.hidden = !mapOpen;
+            toggle.hidden = false;
+            toggle.setAttribute('aria-expanded', String(mapOpen));
+            toggle.textContent = mapOpen ? 'Hide map' : 'Show map';
+        }
+
         function selectOffice(selected) {
             choices.forEach((choice) => {
                 const active = choice === selected;
+                const panel = document.getElementById(choice.getAttribute('aria-controls'));
                 choice.setAttribute('aria-pressed', String(active));
-                document.getElementById(choice.getAttribute('aria-controls')).hidden = !active;
+                panel.hidden = !active;
+                if (active) updateMap(panel);
             });
         }
-        choices.forEach((choice) => choice.addEventListener('click', () => selectOffice(choice)));
+
+        choices.forEach((choice) => {
+            choice.addEventListener('click', () => selectOffice(choice));
+            const panel = document.getElementById(choice.getAttribute('aria-controls'));
+            panel.querySelector('.evl-visit-map-toggle')?.addEventListener('click', () => {
+                mapOpen = !mapOpen;
+                updateMap(panel);
+            });
+        });
         selectOffice(choices[0]);
         officeSwitch.hidden = false;
     }
@@ -623,8 +646,7 @@
     const visit = document.querySelector('.home [data-id="7d7d0d5"]');
     const contact = visit?.querySelector('[data-id="3a829b3"]');
     const map = visit?.querySelector('[data-id="a7794e5"]');
-    const frame = map?.querySelector('iframe[src]');
-    if (!contact || !map || !frame) return;
+    if (!contact || !map?.querySelector('.evl-office-picker')) return;
 
     const heading = contact.querySelector('h2');
     if (heading) {
@@ -633,100 +655,28 @@
         visit.setAttribute('aria-labelledby', heading.id);
     }
 
-    // Keep reading and keyboard order aligned with the visual order.
     map.before(contact);
-    const offices = new Map([
-        ['Bonn headquarters', frame.title.replace(/^HQ-\s*BONN,\s*/i, '')],
-    ]);
     contact.querySelectorAll('.elementor-icon-list-item').forEach((row) => {
         const text = row.querySelector('.elementor-icon-list-text');
         if (!text) return;
-
         const value = text.textContent.trim();
-        if (/\bBonn\b/i.test(value)) {
-            offices.set('Bonn headquarters', value.replace(/^HQ-\s*BONN,\s*/i, ''));
+        if (/\b(Bonn|Warszawa|Warsaw)\b/i.test(value)) {
             row.remove();
             return;
         }
-        if (/\bWarszawa\b|\bWarsaw\b/i.test(value)) {
-            offices.set('Warsaw office', value);
-            row.remove();
-            return;
-        }
-
-        const isEmail = row.querySelector('.fa-envelope');
-
-        if (!row.querySelector('a') && isEmail) {
+        if (!row.querySelector('.fa-envelope')) return;
+        if (!row.querySelector('a')) {
             const link = document.createElement('a');
             link.href = `mailto:${value}`;
             link.append(...row.childNodes);
             row.append(link);
         }
-
         const label = document.createElement('span');
         label.className = 'evl-visit-label';
-        label.textContent = 'Office';
-        if (isEmail) label.textContent = 'Email';
+        label.textContent = 'Email';
         const details = document.createElement('span');
         details.className = 'evl-visit-value';
         details.textContent = value;
         text.replaceChildren(label, details);
     });
-
-    const mapUrl = new URL(frame.src);
-    mapUrl.searchParams.delete('output');
-
-    const mapTitle = document.createElement('strong');
-    mapTitle.className = 'evl-visit-map-title';
-    mapTitle.textContent = 'Visit our offices';
-    const mapLink = document.createElement('a');
-    mapLink.className = 'evl-visit-map-link';
-    mapLink.href = mapUrl.href;
-    mapLink.target = '_blank';
-    mapLink.rel = 'noopener noreferrer';
-    mapLink.textContent = 'Bonn directions';
-    mapLink.setAttribute('aria-label', 'Open Bonn directions in Google Maps (opens in a new tab)');
-
-    const mapWidget = frame.closest('.elementor-widget-google_maps');
-    const embedUrl = frame.src;
-    frame.removeAttribute('src');
-    mapWidget.id = 'evl-bonn-interactive-map';
-    mapWidget.hidden = true;
-
-    const mapPreview = document.createElement('div');
-    mapPreview.className = 'evl-visit-map-preview';
-    const officeList = document.createElement('div');
-    officeList.className = 'evl-visit-offices';
-    offices.forEach((address, name) => {
-        const office = document.createElement('div');
-        office.className = 'evl-visit-office';
-        const label = document.createElement('strong');
-        label.textContent = name;
-        const details = document.createElement('span');
-        details.textContent = address;
-        office.append(label, details);
-        officeList.append(office);
-    });
-    const flight = artworkIcon('plane');
-    flight.classList.add('evl-visit-flight');
-    officeList.firstElementChild.append(flight);
-    mapPreview.append(officeList);
-
-    const mapToggle = document.createElement('button');
-    mapToggle.type = 'button';
-    mapToggle.className = 'evl-visit-map-toggle';
-    mapToggle.textContent = 'Show map';
-    mapToggle.setAttribute('aria-expanded', 'false');
-    mapToggle.setAttribute('aria-controls', mapWidget.id);
-    mapToggle.addEventListener('click', () => {
-        const opening = mapWidget.hidden;
-        if (opening && !frame.hasAttribute('src')) frame.src = embedUrl;
-        mapWidget.hidden = !opening;
-        mapToggle.setAttribute('aria-expanded', String(opening));
-        mapToggle.textContent = opening ? 'Hide map' : 'Show map';
-    });
-    const mapActions = document.createElement('div');
-    mapActions.className = 'evl-visit-map-actions';
-    mapActions.append(mapLink, mapToggle);
-    map.prepend(mapTitle, mapPreview, mapActions);
 })();

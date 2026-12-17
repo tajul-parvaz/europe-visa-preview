@@ -147,26 +147,6 @@
         content: "";
     }
 
-    .evl-design [data-evl-scene="map"] .evl-visit-map-preview {
-        position: relative;
-        isolation: isolate;
-        overflow: hidden;
-    }
-
-    .evl-design [data-evl-scene="map"] .evl-visit-map-preview::before {
-        position: absolute;
-        z-index: -1;
-        inset: 43% auto auto 50%;
-        width: clamp(7rem, 17vw, 12rem);
-        aspect-ratio: 1;
-        border: 1px solid rgb(156 232 250 / 42%);
-        border-radius: 50%;
-        box-shadow: 0 0 0 1.1rem rgb(156 232 250 / 7%);
-        transform: translate(-50%, -50%) scale(calc(.72 + .65 * var(--evl-scene-progress, .5)));
-        pointer-events: none;
-        content: "";
-    }
-
     .evl-design [data-evl-scene="map"].elementor-widget-google_maps::after {
         position: absolute;
         inset: auto 0 0;
@@ -282,18 +262,6 @@
     .evl-design [data-evl-motion="visit"] .elementor-icon-list-item:nth-child(3) { --evl-motion-delay: .18s; }
     .evl-design [data-evl-motion="visit"] .elementor-icon-list-item:nth-child(4) { --evl-motion-delay: .26s; }
     .evl-design [data-evl-motion="visit"] [data-id="a7794e5"] { --evl-motion-delay: .14s; }
-    .evl-design [data-evl-motion="visit"].evl-motion-seen .evl-visit-office::before {
-        animation: evl-visit-pin .75s ease-out .24s;
-    }
-
-    .evl-design [data-evl-motion="visit"].evl-motion-seen .evl-visit-office + .evl-visit-office::before {
-        animation-delay: 1.2s;
-    }
-
-    .evl-design [data-evl-motion="visit"].evl-motion-seen .evl-visit-flight {
-        animation: evl-visit-flight .94s var(--evl-motion-ease) .27s both;
-    }
-
     .evl-design [data-evl-motion="visit"] .evl-contact-number {
         transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
@@ -302,7 +270,7 @@
         box-shadow: inset 0 -1px #b5dce9;
     }
 
-    .evl-design [data-id="a7794e5"] > .elementor-widget-google_maps:not([hidden]) {
+    .evl-design [data-id="a7794e5"] .evl-office iframe:not([hidden]) {
         animation: evl-office-frame .4s var(--evl-motion-ease);
     }
 
@@ -313,18 +281,16 @@
 
     .evl-design [data-evl-motion="form"] .elementor-form .elementor-field,
     .evl-design [data-evl-motion="visit"] .elementor-icon-list-item > a,
-    .evl-design :is(.evl-visit-map-link, .evl-visit-map-toggle),
+    .evl-design :is(.evl-visit-map-actions a, .evl-visit-map-toggle),
     .evl-design .elementor a.elementor-button {
         transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, color .18s ease;
     }
 
     .evl-design .elementor-location-header .elementor-nav-menu--main a.elementor-item::after,
-    .evl-design .evl-visit-map-link::after,
     .evl-design.home .elementor .elementor-flip-box a.elementor-flip-box__button::after {
         transition: transform .18s var(--evl-motion-ease);
     }
 
-    .evl-design .evl-visit-map-link:is(:hover, :focus-visible)::after { transform: translate(.12rem, -.12rem); }
     .evl-design.home .elementor .elementor-flip-box a.elementor-flip-box__button:is(:hover, :focus-visible)::after {
         transform: translateX(.2rem);
     }
@@ -400,20 +366,6 @@
         to { transform: none; }
     }
 
-    @keyframes evl-visit-flight {
-        from { inset-block-start: 0; transform: rotate(90deg); opacity: 0; }
-        21%, 72% { opacity: 1; }
-        to {
-            inset-block-start: calc(100% + var(--evl-office-gap));
-            transform: rotate(90deg);
-            opacity: 0;
-        }
-    }
-
-    @keyframes evl-visit-pin {
-        from { box-shadow: 0 0 0 .13rem rgb(156 232 250 / 38%); }
-        to { box-shadow: 0 0 0 .43rem rgb(156 232 250 / 0%); }
-    }
 }
 
 /* Stop legacy effects on supported design surfaces for people who reduce motion. */
