@@ -107,6 +107,10 @@
                 link.addEventListener('click', (event) => {
                     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || contactDialog.open) return;
                     event.preventDefault();
+                    const country = link.closest('.evl-photo-card')?.querySelector('.evl-card-cover-copy h3')?.textContent;
+                    contactDialog.querySelector('h2').textContent = country
+                        ? `Ask about working in ${country}`
+                        : 'Choose a contact number';
                     contactDialog.showModal();
                 });
             });

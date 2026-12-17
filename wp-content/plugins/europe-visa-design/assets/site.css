@@ -1260,7 +1260,26 @@
 .evl-card-consultation {
     display: flex;
     flex-wrap: wrap;
-    gap: .5rem;
+    align-items: center;
+    gap: .25rem .65rem;
+}
+
+.evl-design.home .elementor .evl-card-consultation a.elementor-button {
+    padding: .55rem .7rem;
+    font-size: .82rem;
+}
+
+.evl-design.home .elementor .evl-card-consultation a.elementor-flip-box__button {
+    border: 0;
+    background: transparent;
+    color: #155979;
+    padding-inline: .15rem;
+}
+
+.evl-design.home .elementor .evl-card-consultation a.elementor-flip-box__button:is(:hover, :focus-visible) {
+    background: transparent;
+    color: #0e334e;
+    text-decoration: underline;
 }
 
 .evl-design.home .elementor .evl-card-consultation .evl-card-contact {
