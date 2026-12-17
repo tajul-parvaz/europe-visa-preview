@@ -930,27 +930,125 @@
     color: #fff;
     font-size: clamp(2.45rem, 5vw, 4.7rem);
 }
-.evl-design .elementor-3311 .elementor-element-0cb3363 {
-    --padding-block-start: var(--evl-section);
-    --padding-block-end: var(--evl-section);
+.evl-locations {
+    padding: clamp(1.3rem, 3.6vw, 3rem) var(--evl-gutter);
+    background: linear-gradient(155deg, #f8fcff, #e7f2f8);
 }
-.evl-design .elementor-3311 .elementor-element-0cb3363 > .e-con-inner {
+
+.evl-location-inner {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     gap: var(--evl-gap);
+    max-width: var(--evl-max);
+    margin-inline: auto;
 }
-.evl-design .elementor-3311 .elementor-element-0cb3363 > .e-con-inner > .e-con { --width: 100%; }
-.evl-design .elementor-3311 .elementor-element-0cb3363 .elementor-element-f110db8 {
-    grid-column: 1 / -1;
-    max-width: 56rem;
+
+.evl-location-contact,
+.evl-office-picker {
+    min-width: 0;
+    padding: clamp(.85rem, 2.2vw, 1.7rem);
+    border-radius: var(--evl-radius);
+    box-shadow: var(--evl-shadow);
 }
-.evl-design .elementor-3311 .elementor-element-0134bb7 .elementor-heading-title {
+
+.evl-location-contact {
+    background: #fff;
+    border: 1px solid var(--evl-line);
+}
+
+.evl-design .evl-location-contact h2 {
+    margin: 0;
+    color: var(--evl-ink);
+    font-size: clamp(1.6rem, 2.7vw, 2.35rem);
+}
+
+.evl-location-contact p {
+    margin: .7rem 0 1.25rem;
     color: var(--evl-body);
-    font-size: clamp(.98rem, 1.5vw, 1.12rem);
-    line-height: 1.65;
-    font-weight: 420;
-    letter-spacing: 0;
+    font: 450 1rem/1.6 var(--evl-font);
+}
+
+.evl-design .evl-location-email {
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    border: 1px solid #dceaf2;
+    border-radius: .75rem;
+    padding: .7rem;
+    background: #f5fafc;
+    color: #143b56;
+    font: 560 clamp(.82rem, 1.2vw, 1rem)/1.4 var(--evl-font);
+    overflow-wrap: anywhere;
+}
+
+.evl-location-email strong { display: block; font-size: .75rem; }
+.evl-location-email i { padding: .72rem; color: #166381; background: #e2f1f8; border-radius: .6rem; }
+.evl-location-email:is(:hover, :focus-visible) span { text-decoration: underline; }
+
+.evl-office-picker {
+    display: flex;
+    flex-direction: column;
+    gap: .85rem;
+    color: #fff;
+    background: radial-gradient(ellipse at 95% 0, #205471, transparent 70%), var(--evl-navy);
+}
+
+.evl-office-switch:not([hidden]) {
+    display: flex;
+    gap: .35rem;
+    width: fit-content;
+    border-radius: 2rem;
+    padding: .2rem;
+    background: #092237;
+}
+
+.evl-design .evl-office-switch button {
+    min-height: 2.75rem;
+    padding: .4rem 1.1rem;
+    border: 0;
+    border-radius: 2rem;
+    background: transparent;
+    color: #d7ecf6;
+    font: 680 .87rem/1.3 var(--evl-font);
+    cursor: pointer;
+}
+
+.evl-design .evl-office-switch button[aria-pressed="true"] { background: #a7e7f8; color: #102942; }
+.evl-design .evl-office-switch button:hover { text-decoration: underline; }
+.evl-office:not([hidden]) { display: flex; flex-direction: column; flex: 1; }
+.evl-office-picker [hidden] { display: none; }
+.evl-design .evl-office h3 { margin: 0 0 .28rem; color: #fff; font-size: 1.25rem; }
+.evl-office address { margin: 0; color: #e2f2fa; font: 450 .92rem/1.45 var(--evl-font); }
+.evl-design .evl-office a {
+    display: inline-flex;
+    width: fit-content;
+    min-height: 2.75rem;
+    align-items: center;
+    color: #a7e7f8;
+    font: 650 .85rem/1.35 var(--evl-font);
+}
+.evl-office a:is(:hover, :focus-visible) { text-decoration: underline; }
+.evl-design .evl-office iframe {
+    flex: 1;
+    width: 100%;
+    height: 11rem;
+    min-height: 11rem;
+    border: 0;
+    border-radius: .8rem;
+    background: #e4f2f9;
+}
+
+@media (max-width: 47.99rem) {
+    .evl-location-inner { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .evl-office-switch button { transition: background-color .2s ease, color .2s ease; }
+    .evl-office:not([hidden]) { animation: evl-office-reveal .3s ease-out; }
+    @keyframes evl-office-reveal {
+        from { opacity: .5; transform: translateY(.35rem); }
+        to { opacity: 1; transform: none; }
+    }
 }
 
 /* Interior pages and legacy Visarzo content */

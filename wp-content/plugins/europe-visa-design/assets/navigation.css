@@ -270,12 +270,12 @@
 .evl-contact-row .evl-contact-more:is(:hover, :focus-visible) { background: #e6f3f9; }
 
 /* Keep the email separate from the shared row of phone links. */
-.evl-design.home .evl-contact-panel {
+.evl-design :is(.evl-locations, [data-id="3a829b3"]) .evl-contact-panel {
     container-type: inline-size;
     margin-block-end: 1rem;
 }
 
-.evl-design.home .evl-contact-panel .evl-contact-directory {
+.evl-design :is(.evl-locations, [data-id="3a829b3"]) .evl-contact-panel .evl-contact-directory {
     gap: 0;
     padding: .25rem .65rem;
     border-radius: .85rem;
@@ -283,11 +283,11 @@
     box-shadow: 0 5px 12px rgb(15 52 77 / 10%);
 }
 
-.evl-design.home .evl-contact-panel .evl-contact-directory li + li {
+.evl-design :is(.evl-locations, [data-id="3a829b3"]) .evl-contact-panel .evl-contact-directory li + li {
     border-block-start: 1px solid rgb(170 224 246 / 25%);
 }
 
-.evl-design.home .evl-contact-panel .evl-contact-number {
+.evl-design :is(.evl-locations, [data-id="3a829b3"]) .evl-contact-panel .evl-contact-number {
     min-height: 2.85rem;
     padding-inline: .52rem;
     border: 0;
@@ -298,31 +298,31 @@
     font-size: .94rem;
 }
 
-.evl-design.home .evl-contact-panel .evl-contact-number img {
+.evl-design :is(.evl-locations, [data-id="3a829b3"]) .evl-contact-panel .evl-contact-number img {
     width: 1.65rem;
     height: 1.1rem;
     border-radius: .2rem;
     box-shadow: 0 0 0 1px rgb(255 255 255 / 28%);
 }
 
-.evl-design.home .evl-contact-panel .evl-contact-number:is(:hover, :focus-visible) {
+.evl-design :is(.evl-locations, [data-id="3a829b3"]) .evl-contact-panel .evl-contact-number:is(:hover, :focus-visible) {
     background: #245772;
     color: #fff;
     outline-color: #9ce8fa;
 }
 
 @container (min-width: 33rem) {
-    .evl-design.home .evl-contact-panel .evl-contact-directory {
+    .evl-design :is(.evl-locations, [data-id="3a829b3"]) .evl-contact-panel .evl-contact-directory {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         padding: .55rem .3rem;
     }
 
-    .evl-design.home .evl-contact-panel .evl-contact-directory li + li {
+    .evl-design :is(.evl-locations, [data-id="3a829b3"]) .evl-contact-panel .evl-contact-directory li + li {
         border-block-start: 0;
         border-inline-start: 1px solid rgb(170 224 246 / 30%);
     }
 
-    .evl-design.home .evl-contact-panel .evl-contact-number {
+    .evl-design :is(.evl-locations, [data-id="3a829b3"]) .evl-contact-panel .evl-contact-number {
         flex-direction: column;
         justify-content: center;
         gap: .48rem;
@@ -331,7 +331,7 @@
         font-size: clamp(.85rem, 2.55cqi, .96rem);
     }
 
-    .evl-design.home .evl-contact-panel .evl-contact-number img {
+    .evl-design :is(.evl-locations, [data-id="3a829b3"]) .evl-contact-panel .evl-contact-number img {
         width: 1.95rem;
         height: 1.3rem;
     }

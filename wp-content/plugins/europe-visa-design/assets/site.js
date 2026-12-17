@@ -107,10 +107,15 @@
                 link.addEventListener('click', (event) => {
                     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || contactDialog.open) return;
                     event.preventDefault();
-                    const country = link.closest('.evl-photo-card')?.querySelector('.evl-card-cover-copy h3')?.textContent;
-                    contactDialog.querySelector('h2').textContent = country
-                        ? `Ask about working in ${country}`
-                        : 'Choose a contact number';
+                    const card = link.closest('.evl-photo-card');
+                    const title = card?.querySelector('.evl-card-cover-copy h3')?.textContent;
+                    let heading = 'Choose a contact number';
+                    if (title) {
+                        heading = card.querySelector('.evl-sector-media')
+                            ? `${title} consultation`
+                            : `Ask about working in ${title}`;
+                    }
+                    contactDialog.querySelector('h2').textContent = heading;
                     contactDialog.showModal();
                 });
             });
@@ -368,17 +373,6 @@
         });
     }
 
-    const sectorTeasers = {
-        '7fd53a0': 'Skilled and general site work',
-        '8431933': 'Loading, unloading and transport',
-        cc9fee3: 'Manufacturing and production',
-        dc3abed: 'Skilled and general welding work',
-        '0024ea7': 'IT projects and services',
-        '9439879': 'Cleaning and support services',
-        bd47633: 'Childcare and elderly care',
-        ae4a290: 'Hospitality and food service',
-        '0a3fbb3': 'Farm work and crop cultivation',
-    };
     const sectorHeading = document.querySelector('.home [data-id="ec19c52"] h2');
     if (sectorHeading) {
         const route = document.createElement('div');
@@ -402,7 +396,7 @@
 
         installPhotoCard(card, {
             title,
-            teaser: sectorTeasers[widget.dataset.id] ?? 'Explore this work sector',
+            teaser: card.dataset.teaser ?? 'Explore this work sector',
             type: 'sector',
             id: `sector-${widget.dataset.id}`,
             turn: 'vertical',
@@ -609,6 +603,21 @@
 
     if (!document.body.classList.contains('elementor-editor-active')) {
         initializePageTools();
+    }
+
+    const officeSwitch = document.querySelector('.evl-office-switch');
+    if (officeSwitch) {
+        const choices = officeSwitch.querySelectorAll('button');
+        function selectOffice(selected) {
+            choices.forEach((choice) => {
+                const active = choice === selected;
+                choice.setAttribute('aria-pressed', String(active));
+                document.getElementById(choice.getAttribute('aria-controls')).hidden = !active;
+            });
+        }
+        choices.forEach((choice) => choice.addEventListener('click', () => selectOffice(choice)));
+        selectOffice(choices[0]);
+        officeSwitch.hidden = false;
     }
 
     const visit = document.querySelector('.home [data-id="7d7d0d5"]');
